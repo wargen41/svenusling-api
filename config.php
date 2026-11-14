@@ -13,27 +13,25 @@ define('API', array(
     'EXTERNAL_CSS' => ['/css/main.css', '/css/admin.css'],
 ));
 
-// Admin frontend configuration
-//define('ADMIN_API_BASE_URL', getenv('ADMIN_API_BASE_URL') ?: 'http://localhost:8000');
-//define('ADMIN_BASE_STYLES', getenv('ADMIN_BASE_STYLES') ?: 'http://localhost/styles.css');
+$jwtSecretFile = $projectRoot . '/private/jwt_secret';
 
-// JWT configuration - with debugging
-$jwtSecret = getenv('JWT_SECRET');
-if ($jwtSecret === false || $jwtSecret === '') {
-    $jwtSecret = 'your-secret-key-change-in-production';
-    error_log('⚠️  Using default JWT_SECRET (not from environment)');
+if (!is_file($jwtSecretFile) || !is_readable($jwtSecretFile)) {
+    throw new RuntimeException('JWT secret file is missing or unreadable.');
+}
+
+$jwtSecret = file_get_contents($jwtSecretFile);
+if ($jwtSecret === false) {
+    throw new RuntimeException('Could not read JWT secret file.');
+}
+
+$jwtSecret = rtrim($jwtSecret, "\r\n");
+if (strlen($jwtSecret) < 32) {
+    throw new RuntimeException('JWT secret must be at least 32 bytes.');
 }
 
 define('JWT_SECRET', $jwtSecret);
 define('JWT_ALGORITHM', 'HS256');
 define('JWT_EXPIRATION', 18000); // 5 hours
-
-// Log config on startup
-// error_log('Config loaded:');
-// error_log('  JWT_SECRET type: ' . gettype(JWT_SECRET));
-// error_log('  JWT_SECRET length: ' . strlen(JWT_SECRET));
-// error_log('  JWT_ALGORITHM: ' . JWT_ALGORITHM);
-// error_log('  JWT_EXPIRATION: ' . JWT_EXPIRATION);
 
 // API configuration
 define('API_VERSION', '1.0.0');

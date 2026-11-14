@@ -182,8 +182,6 @@ class AdminController
             throw new \Exception('API connection failed: ' . $curlError);
         }
 
-        error_log('API response body: ' . $result);
-
         $response = json_decode($result, true);
 
         if ($response === null) {

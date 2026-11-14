@@ -30,7 +30,7 @@ class AuthController
 
             $userIP=$_SERVER['REMOTE_ADDR'];
             error_log("User IP: " . $userIP);
-            
+
             $data = $request->getParsedBody();
             error_log('Parsed body: ' . json_encode($data));
 
@@ -46,7 +46,7 @@ class AuthController
             }
 
             error_log('Validation passed, checking if user exists...');
-            
+
             // Check if user exists
             $stmt = $this->db->prepare('
                 SELECT id FROM users WHERE email = ? OR username = ?
@@ -62,13 +62,13 @@ class AuthController
             }
 
             error_log('User does not exist, hashing password...');
-            
+
             // Hash password
             $passwordHash = password_hash($data['password'], PASSWORD_BCRYPT);
             error_log('Password hashed successfully');
 
             error_log('Inserting new user...');
-            
+
             // Insert user
             $stmt = $this->db->prepare('
                 INSERT INTO users (username, email, password_hash, role)
@@ -81,14 +81,14 @@ class AuthController
                 $passwordHash,
                 'user'
             ]);
-            
+
             error_log('Insert result: ' . ($result ? 'true' : 'false'));
-            
+
             $userId = $this->db->lastInsertId();
             error_log('New user ID: ' . $userId);
 
             error_log('Generating JWT token...');
-            
+
             // Generate token
             $token = $this->generateToken($userId, 'user');
             error_log('Token generated successfully');
@@ -142,9 +142,8 @@ class AuthController
     {
         try {
             error_log('login() called');
-            
+
             $data = $request->getParsedBody();
-            error_log('Parsed body: ' . json_encode($data));
 
             if (empty($data['email']) || empty($data['password'])) {
                 return $this->jsonResponse(
@@ -155,7 +154,7 @@ class AuthController
             }
 
             error_log('Getting user by email: ' . $data['email']);
-            
+
             // Get user
             $stmt = $this->db->prepare('
                 SELECT id, username, email, password_hash, role
@@ -174,7 +173,7 @@ class AuthController
             }
 
             error_log('User found, verifying password...');
-            
+
             if (!password_verify($data['password'], $user['password_hash'])) {
                 error_log('Password verification failed');
                 return $this->jsonResponse(
@@ -185,7 +184,7 @@ class AuthController
             }
 
             error_log('Password verified, generating token...');
-            
+
             // Generate token
             $token = $this->generateToken($user['id'], $user['role']);
 
@@ -214,7 +213,7 @@ class AuthController
     private function generateToken($userId, $role)
     {
         error_log('generateToken called with userId: ' . $userId . ', role: ' . $role);
-        
+
         $issuedAt = time();
         $payload = [
             'iat' => $issuedAt,
@@ -236,7 +235,7 @@ class AuthController
     private function validateRegister($data)
     {
         error_log('validateRegister called with data: ' . json_encode($data));
-        
+
         $errors = [];
 
         if (empty($data['username'])) {
@@ -258,7 +257,7 @@ class AuthController
         }
 
         error_log('Validation errors: ' . json_encode($errors));
-        
+
         return $errors;
     }
 
