@@ -145,7 +145,7 @@ class Routes
         $app->get('/admin/session-info', [AdminController::class, 'sessionInfo'])->add(new AdminAuthMiddleware());
         $app->get('/admin/login', [AdminController::class, 'loginPage']);
         $app->post('/admin/login', [AdminController::class, 'handleLogin']);
-        $app->get('/admin/logout', [AdminController::class, 'logout']);
+        $app->post('/admin/logout', [AdminController::class, 'logout']);
 
         // Admin review routes
         $app->post('/admin/reviews/update', [AdminController::class, 'handleUpdateReview'])->add(new AdminAuthMiddleware());
