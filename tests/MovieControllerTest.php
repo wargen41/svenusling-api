@@ -93,6 +93,21 @@ class MovieControllerTest extends TestCase
         );
     }
 
+    public function testHiddenMovieListIgnoresEmptyRatingFilter(): void
+    {
+        $this->insertMovie('Hidden Adventure', true, 'film', '2020');
+
+        $request = $this->request()->withAttribute('user_role', 'admin')->withQueryParams([
+            'rating' => '',
+            'details' => 'minimal',
+        ]);
+        $response = $this->controller->listHiddenMovies($request, new Response());
+        $payload = $this->decodeJson($response);
+
+        self::assertSame(1, $payload['pagination']['total']);
+        self::assertSame('Hidden Adventure', $payload['data'][0]['title']);
+    }
+
     public function testGetMovieReturnsEmptyRelatedCollections(): void
     {
         $movieId = $this->insertMovie('Visible Adventure', false, 'film', '2020');
