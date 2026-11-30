@@ -26,8 +26,9 @@
     <summary>Farozon</summary>
     <form method="POST" action="/admin/genres/delete" onsubmit="return confirm('Säkert att du vill ta bort genren {{ item.sv }}?');">
         <input type="hidden" name="genre_id" value="{{ item.id }}">
+        <p>Antal filmer med genren: {{ item.movie_count }}</p>
         <ul class="actions">
-            <li><button type="submit" class="delete">Ta bort genre?</button></li>
+            <li><button type="submit" class="delete" {% if item.movie_count > 0 %}disabled{% endif %}>Ta bort genre?</button></li>
         </ul>
     </form>
 </details>

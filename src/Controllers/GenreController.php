@@ -21,7 +21,15 @@ class GenreController
     public function listGenres(Request $request, Response $response): Response
     {
         try {
-            $stmt = $this->db->query('SELECT * FROM genres ORDER BY en ASC');
+            $stmt = $this->db->query('
+                SELECT g.*, (
+                    SELECT COUNT(*)
+                    FROM movies_genres mg
+                    WHERE mg.genre_id = g.id
+                ) AS movie_count
+                FROM genres g
+                ORDER BY g.en ASC
+            ');
             $genres = $stmt->fetchAll();
 
             return $this->jsonResponse($response, [

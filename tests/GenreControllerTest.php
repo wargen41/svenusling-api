@@ -30,15 +30,30 @@ class GenreControllerTest extends TestCase
 
     public function testListGenresReturnsDataAndCount(): void
     {
-        $this->insertGenre('Comedy', 'Komedi');
+        $comedyId = $this->insertGenre('Comedy', 'Komedi');
         $this->insertGenre('Drama', 'Drama');
+        $connection = Database::getInstance()->getConnection();
+        $connection->exec(
+            "INSERT INTO movies (hidden, title, sorting_title) VALUES (0, 'Test Movie', 'Test Movie')"
+        );
+        $movieId = (int) $connection->lastInsertId();
+        $link = $connection->prepare(
+            'INSERT INTO movies_genres (movie_id, genre_id) VALUES (?, ?)'
+        );
+        $link->execute([$movieId, $comedyId]);
 
-        $response = $this->controller->listGenres($this->request(), new Response());
-        $payload = $this->decodeJson($response);
+        try {
+            $response = $this->controller->listGenres($this->request(), new Response());
+            $payload = $this->decodeJson($response);
 
-        self::assertSame(200, $response->getStatusCode());
-        self::assertSame(2, $payload['count']);
-        self::assertSame(['Comedy', 'Drama'], array_column($payload['data'], 'en'));
+            self::assertSame(200, $response->getStatusCode());
+            self::assertSame(2, $payload['count']);
+            self::assertSame(['Comedy', 'Drama'], array_column($payload['data'], 'en'));
+            self::assertSame([1, 0], array_column($payload['data'], 'movie_count'));
+        } finally {
+            $connection->prepare('DELETE FROM movies_genres WHERE movie_id = ?')->execute([$movieId]);
+            $connection->prepare('DELETE FROM movies WHERE id = ?')->execute([$movieId]);
+        }
     }
 
     public function testAdminCanCreateGenre(): void
