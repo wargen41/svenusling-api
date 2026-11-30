@@ -45,7 +45,7 @@ class Database
     {
         try {
             $dbDir = dirname(DB_PATH);
-            
+
             if (!is_dir($dbDir)) {
                 error_log('Database directory does not exist, creating...');
                 if (!mkdir($dbDir, 0755, true)) {
@@ -53,11 +53,11 @@ class Database
                 }
                 error_log("✓ Created database directory: $dbDir");
             }
-            
+
             if (!is_writable($dbDir)) {
                 throw new \Exception("Database directory is not writable: $dbDir");
             }
-            
+
             $this->connection = new PDO(
                 'sqlite:' . DB_PATH,
                 null,
@@ -67,7 +67,7 @@ class Database
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 ]
             );
-            
+
             if (file_exists(DB_PATH)) {
                 //error_log('✓ Database file confirmed to exist: ' . DB_PATH);
                 //$size = filesize(DB_PATH);
@@ -75,9 +75,9 @@ class Database
             } else {
                 error_log('✗ Database file NOT found after PDO creation');
             }
-            
+
             $this->connection->exec('PRAGMA foreign_keys = ON');
-            
+
         } catch (PDOException $e) {
             error_log('✗ PDOException in Database constructor: ' . $e->getMessage());
             error_log('Code: ' . $e->getCode());
@@ -93,7 +93,7 @@ class Database
         if (self::$instance === null) {
             self::$instance = new self();
         }
-        
+
         return self::$instance;
     }
 
@@ -107,12 +107,12 @@ class Database
         try {
             $tables = $this->connection->query("SELECT name FROM sqlite_master WHERE type='table'")->fetchAll();
             $existingTables = array_column($tables, 'name');
-            
+
             if (in_array('movies', $existingTables)) {
                 //error_log('✓ Tables already exist, skipping creation');
                 return;
             }
-            
+
             error_log('Creating tables...');
 
             // Media table
@@ -365,9 +365,9 @@ class Database
                 )
             ');
             error_log('✓ Reviews table created');
-            
+
             error_log('✓ All tables created successfully');
-            
+
         } catch (PDOException $e) {
             error_log('✗ PDOException in initializeTables: ' . $e->getMessage());
             throw new \Exception('Table creation failed: ' . $e->getMessage(), 0, $e);
