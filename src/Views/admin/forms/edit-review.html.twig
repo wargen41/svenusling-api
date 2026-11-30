@@ -12,17 +12,21 @@
 
 <form method="POST" action="/admin/reviews/update">
     <input type="hidden" name="redirect_url" value="{{ this_page }}">
-    <input type="hidden" name="review_id" value="{{ su_review.id }}">
+    {% if su_review is not null %}
+        <input type="hidden" name="review_id" value="{{ su_review.id }}">
+    {% else %}
+        <input type="hidden" name="movie_id" value="{{ item.id }}">
+    {% endif %}
     <fieldset>
         <legend>Recension</legend>
         <div class="form-row">
-            <label for="edit-rating-{{ su_review.id }}">Betyg
-                <input type="number" size="3" min="0" max="100" id="edit-rating-{{ su_review.id }}" name="rating" {% if su_review.rating is not empty %}value="{{ su_review.rating }}"{% endif %}>
+            <label for="edit-rating-{{ item.id }}">Betyg
+                <input type="number" size="3" min="0" max="100" id="edit-rating-{{ item.id }}" name="rating" {% if su_review is not null and su_review.rating is not null %}value="{{ su_review.rating }}"{% endif %}>
             </label>
         </div>
         <div class="form-row">
-            <label for="edit-comment-{{ su_review.id }}">Kommentar
-                <textarea id="edit-comment-{{ su_review.id }}" name="comment">{{ su_review.comment }}</textarea>
+            <label for="edit-comment-{{ item.id }}">Kommentar
+                <textarea id="edit-comment-{{ item.id }}" name="comment">{% if su_review is not null %}{{ su_review.comment }}{% endif %}</textarea>
             </label>
         </div>
         <ul class="actions">

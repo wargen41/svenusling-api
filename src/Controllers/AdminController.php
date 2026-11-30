@@ -1325,22 +1325,29 @@ class AdminController
         $redirect_url = $data['redirect_url'] ?? '/admin';
         $reviewId = $data['review_id'] ?? null;
 
-        if (!$reviewId) {
-            $_SESSION['message'] = 'Error: Review ID missing';
-            $_SESSION['message_type'] = 'error';
-        } else {
-            try {
-                $this->callApiPut('/reviews/' . $reviewId, [
-                    'rating' => $data['rating'] ?? null,
-                    'comment' => $data['comment'] ?? null,
-                ], $token);
+        try {
+            $reviewData = [
+                'rating' => $data['rating'] ?? null,
+                'comment' => $data['comment'] ?? null,
+            ];
 
+            if ($reviewId) {
+                $this->callApiPut('/reviews/' . $reviewId, $reviewData, $token);
                 $_SESSION['message'] = 'Recensionen uppdaterades';
-                $_SESSION['message_type'] = 'success';
-            } catch (\Exception $e) {
-                $_SESSION['message'] = 'Error updating review: ' . $e->getMessage();
-                $_SESSION['message_type'] = 'error';
+            } elseif (!empty($data['movie_id'])) {
+                $this->callApiPost('/reviews', array_merge(
+                    ['movie_id' => $data['movie_id']],
+                    $reviewData
+                ), $token);
+                $_SESSION['message'] = 'Recensionen lades till';
+            } else {
+                throw new \InvalidArgumentException('Review ID or movie ID missing');
             }
+
+            $_SESSION['message_type'] = 'success';
+        } catch (\Exception $e) {
+            $_SESSION['message'] = 'Error updating review: ' . $e->getMessage();
+            $_SESSION['message_type'] = 'error';
         }
 
         // Redirect

@@ -1,7 +1,19 @@
+{% set su_id = constant('API').SUPER_USER_ID %}
+{% set su_review = null %}
+{% for review in item.reviews %}
+    {% if review.user_id == su_id %}
+        {% set su_review = review %}
+    {% endif %}
+{% endfor %}
+
 {% set pop_id = "review-form-" ~ item.id %}
 <button class="rating full-width" popovertarget="{{ pop_id }}">
-    {% include 'admin/presenters/rating-text.html.twig' with { 'value': item.rating } %}
-    / {{ item.rating }} %
+    {% if su_review is not null and su_review.rating is not null %}
+        {% include 'admin/presenters/rating-text.html.twig' with { 'value': su_review.rating } %}
+        / {{ su_review.rating }} %
+    {% else %}
+        Ej betygsatt
+    {% endif %}
 </button>
 
 {% include "admin/forms/edit-review.html.twig" %}
