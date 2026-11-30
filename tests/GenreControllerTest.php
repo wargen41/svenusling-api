@@ -101,6 +101,49 @@ class GenreControllerTest extends TestCase
         self::assertSame(404, $response->getStatusCode());
     }
 
+    public function testGetGenreIncludesSuperUserRatingForMovieSummaries(): void
+    {
+        $connection = Database::getInstance()->getConnection();
+        $genreId = $this->insertGenre('Drama', 'Drama');
+        $movie = $connection->prepare(
+            'INSERT INTO movies (hidden, title, sorting_title, type, year, rating)
+            VALUES (0, ?, ?, ?, ?, ?)'
+        );
+        $movie->execute(['Rated Drama', 'Rated Drama', 'film', '2020', 75]);
+        $movieId = (int) $connection->lastInsertId();
+
+        $userId = (int) API['SUPER_USER_ID'];
+        $user = $connection->prepare(
+            'INSERT OR IGNORE INTO users (id, username, email, password_hash) VALUES (?, ?, ?, ?)'
+        );
+        $user->execute([$userId, 'super-user', 'super-user@example.test', 'test-hash']);
+
+        $genreLink = $connection->prepare(
+            'INSERT INTO movies_genres (movie_id, genre_id) VALUES (?, ?)'
+        );
+        $genreLink->execute([$movieId, $genreId]);
+        $review = $connection->prepare(
+            'INSERT INTO reviews (movie_id, user_id, rating, comment) VALUES (?, ?, ?, ?)'
+        );
+        $review->execute([$movieId, $userId, 86, 'Test review']);
+
+        try {
+            $response = $this->controller->getGenre(
+                $this->request(),
+                new Response(),
+                ['id' => (string) $genreId]
+            );
+            $payload = $this->decodeJson($response);
+
+            self::assertSame(86, $payload['data']['movies'][0]['su_rating']);
+        } finally {
+            $connection->prepare('DELETE FROM reviews WHERE movie_id = ?')->execute([$movieId]);
+            $connection->prepare('DELETE FROM movies_genres WHERE movie_id = ?')->execute([$movieId]);
+            $connection->prepare('DELETE FROM movies WHERE id = ?')->execute([$movieId]);
+            $connection->prepare('DELETE FROM genres WHERE id = ?')->execute([$genreId]);
+        }
+    }
+
     public function testAdminCanUpdateGenre(): void
     {
         $genreId = $this->insertGenre('Comedy', 'Komedi');

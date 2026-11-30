@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -57,14 +58,15 @@ class GenreController
 
             // Get movies with this genre
             $stmt = $this->db->prepare('
-                SELECT m.id, m.title, m.year, m.type, m.rating
+                SELECT m.id, m.title, m.year, m.type, m.rating, '
+                . SuperUserRating::selectColumn('m') . '
                 FROM movies m
                 JOIN movies_genres mg ON mg.movie_id = m.id
                 WHERE mg.genre_id = ?
                 ORDER BY m.year DESC
             ');
             $stmt->execute([$genreId]);
-            $genre['movies'] = $stmt->fetchAll();
+            $genre['movies'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             return $this->jsonResponse($response, [
                 'success' => true,

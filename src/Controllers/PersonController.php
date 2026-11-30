@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -112,14 +113,15 @@ class PersonController
 
             // Get movies (filmography)
             $stmt = $this->db->prepare('
-                SELECT m.id, m.title, m.year, m.type, mp.category, mp.role_name
+                SELECT m.id, m.title, m.year, m.type, mp.category, mp.role_name,
+                    ' . SuperUserRating::selectColumn('m') . '
                 FROM movies m
                 JOIN movies_persons mp ON mp.movie_id = m.id
                 WHERE mp.person_id = ?
                 ORDER BY m.year DESC
             ');
             $stmt->execute([$personId]);
-            $person['filmography'] = $stmt->fetchAll();
+            $person['filmography'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             // Get trivia
             $stmt = $this->db->prepare('SELECT sv, en FROM persons_trivia WHERE person_id = ?');

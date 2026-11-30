@@ -112,6 +112,45 @@ class MovieControllerTest extends TestCase
         self::assertSame([], $payload['data']['quotes']);
         self::assertSame([], $payload['data']['media']);
         self::assertSame([], $payload['data']['reviews']);
+        self::assertArrayNotHasKey('su_rating', $payload['data']);
+    }
+
+    public function testMinimalMovieListIncludesSuperUserRatingAndOmitsItWhenNoReviewExists(): void
+    {
+        $ratedMovieId = $this->insertMovie('Rated Adventure', false, 'film', '2020');
+        $this->insertMovie('Unrated Adventure', false, 'film', '2020');
+        $this->insertSuperUserReview($ratedMovieId, 88);
+
+        $response = $this->controller->listMovies(
+            $this->request()->withQueryParams([
+                'search' => 'Adventure',
+                'details' => 'minimal',
+            ]),
+            new Response()
+        );
+        $payload = $this->decodeJson($response);
+        $moviesByTitle = [];
+        foreach ($payload['data'] as $movie) {
+            $moviesByTitle[$movie['title']] = $movie;
+        }
+
+        self::assertSame(88, $moviesByTitle['Rated Adventure']['su_rating']);
+        self::assertArrayNotHasKey('su_rating', $moviesByTitle['Unrated Adventure']);
+    }
+
+    public function testGetMovieIncludesSuperUserRating(): void
+    {
+        $movieId = $this->insertMovie('Rated Adventure', false, 'film', '2020');
+        $this->insertSuperUserReview($movieId, 91);
+
+        $response = $this->controller->getMovie(
+            $this->request(),
+            new Response(),
+            ['id' => (string) $movieId]
+        );
+        $payload = $this->decodeJson($response);
+
+        self::assertSame(91, $payload['data']['su_rating']);
     }
 
     public function testGetMovieHidesHiddenMoviesFromPublicUsers(): void
@@ -186,6 +225,21 @@ class MovieControllerTest extends TestCase
         $this->movieIds[] = $movieId;
 
         return $movieId;
+    }
+
+    private function insertSuperUserReview(int $movieId, int $rating): void
+    {
+        $connection = Database::getInstance()->getConnection();
+        $userId = (int) API['SUPER_USER_ID'];
+        $user = $connection->prepare(
+            'INSERT OR IGNORE INTO users (id, username, email, password_hash) VALUES (?, ?, ?, ?)'
+        );
+        $user->execute([$userId, 'super-user', 'super-user@example.test', 'test-hash']);
+
+        $review = $connection->prepare(
+            'INSERT INTO reviews (movie_id, user_id, rating, comment) VALUES (?, ?, ?, ?)'
+        );
+        $review->execute([$movieId, $userId, $rating, 'Test review']);
     }
 
     private function decodeJson(ResponseInterface $response): array

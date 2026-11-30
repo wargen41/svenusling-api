@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -75,7 +76,7 @@ class MovieController
             $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
             // Select columns, based on requested detail level and user role
-            $cols = ['id', 'title', 'year', 'type', 'rating']; // Minimal
+            $cols = ['id', 'title', 'year', 'type', 'rating', SuperUserRating::selectColumn('m')]; // Minimal
             if($details !== 'minimal'){
                 array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date');
 
@@ -87,7 +88,7 @@ class MovieController
 
             $sql = "
                 SELECT $columns
-                FROM movies
+                FROM movies m
                 $whereClause
                 ORDER BY sorting_title ASC
                 LIMIT ? OFFSET ?
@@ -122,6 +123,7 @@ class MovieController
                     $movies[$key]['reviews'] = $stmt->fetchAll();
                 }
             }
+            $movies = SuperUserRating::normalizeAll($movies);
 
             return $this->jsonResponse($response, [
                 'success' => true,
@@ -200,7 +202,7 @@ class MovieController
             $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
             // Select columns, based on requested detail level and user role
-            $cols = ['id', 'title', 'year', 'type', 'rating']; // Minimal
+            $cols = ['id', 'title', 'year', 'type', 'rating', SuperUserRating::selectColumn('m')]; // Minimal
             if($details !== 'minimal'){
                 array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date');
 
@@ -212,7 +214,7 @@ class MovieController
 
             $sql = "
             SELECT $columns
-            FROM movies
+            FROM movies m
             $whereClause
             ORDER BY sorting_title ASC
             LIMIT ? OFFSET ?
@@ -246,6 +248,7 @@ class MovieController
                     $movies[$key]['reviews'] = $stmt->fetchAll();
                 }
             }
+            $movies = SuperUserRating::normalizeAll($movies);
 
             return $this->jsonResponse($response, [
                 'success' => true,
@@ -324,7 +327,7 @@ class MovieController
             $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
             // Select columns, based on requested detail level and user role
-            $cols = ['id', 'title', 'year', 'type', 'rating']; // Minimal
+            $cols = ['id', 'title', 'year', 'type', 'rating', SuperUserRating::selectColumn('m')]; // Minimal
             if($details !== 'minimal'){
                 array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date');
 
@@ -336,7 +339,7 @@ class MovieController
 
             $sql = "
             SELECT $columns
-            FROM movies
+            FROM movies m
             $whereClause
             ORDER BY added_date DESC
             LIMIT ? OFFSET ?
@@ -370,6 +373,7 @@ class MovieController
                     $movies[$key]['reviews'] = $stmt->fetchAll();
                 }
             }
+            $movies = SuperUserRating::normalizeAll($movies);
 
             return $this->jsonResponse($response, [
                 'success' => true,
@@ -405,9 +409,11 @@ class MovieController
             }
 
             // Get movie
-            $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ?');
+            $stmt = $this->db->prepare(
+                'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . ' FROM movies WHERE id = ?'
+            );
             $stmt->execute([$movieId]);
-            $movie = $stmt->fetch();
+            $movie = SuperUserRating::normalize($stmt->fetch());
 
             if (!$movie) {
                 return $this->jsonResponse($response, ['error' => 'Movie not found'], 404);
@@ -713,9 +719,11 @@ class MovieController
             }
 
             // Verify movie exists
-            $stmt = $this->db->prepare('SELECT id, title FROM movies WHERE id = ?');
+            $stmt = $this->db->prepare(
+                'SELECT movies.id, movies.title, ' . SuperUserRating::selectColumn('movies') . ' FROM movies WHERE id = ?'
+            );
             $stmt->execute([$movieId]);
-            $movie = $stmt->fetch();
+            $movie = SuperUserRating::normalize($stmt->fetch());
 
             if (!$movie) {
                 return $this->jsonResponse($response, ['error' => 'Movie not found'], 404);

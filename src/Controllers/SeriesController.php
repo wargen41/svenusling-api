@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -28,9 +29,12 @@ class SeriesController
             }
 
             // Get series
-            $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ? AND type IN ("series", "miniseries")');
+            $stmt = $this->db->prepare(
+                'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ? AND type IN ("series", "miniseries")'
+            );
             $stmt->execute([$seriesId]);
-            $series = $stmt->fetch();
+            $series = SuperUserRating::normalize($stmt->fetch());
 
             if (!$series) {
                 return $this->jsonResponse($response, ['error' => 'Series not found'], 404);
@@ -41,7 +45,8 @@ class SeriesController
             }
 
             // Get all seasons for this series
-            $seasonSql = 'SELECT * FROM movies WHERE series_id = ? AND type = "season"';
+            $seasonSql = 'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE series_id = ? AND type = "season"';
             if ($userRole !== 'admin') {
                 $seasonSql .= ' AND hidden = 0';
             }
@@ -49,11 +54,12 @@ class SeriesController
 
             $stmt = $this->db->prepare($seasonSql);
             $stmt->execute([$seriesId]);
-            $seasons = $stmt->fetchAll();
+            $seasons = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             // For each season, get episodes
             foreach ($seasons as &$season) {
-                $episodeSql = 'SELECT * FROM movies WHERE season_id = ?';
+                $episodeSql = 'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                    FROM movies WHERE season_id = ?';
                 if ($userRole !== 'admin') {
                     $episodeSql .= ' AND hidden = 0';
                 }
@@ -61,7 +67,7 @@ class SeriesController
 
                 $stmt = $this->db->prepare($episodeSql);
                 $stmt->execute([$season['id']]);
-                $season['episodes'] = $stmt->fetchAll();
+                $season['episodes'] = SuperUserRating::normalizeAll($stmt->fetchAll());
             }
 
             $series['seasons'] = $seasons;
@@ -91,9 +97,12 @@ class SeriesController
             }
 
             // Get season
-            $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ? AND type = "season"');
+            $stmt = $this->db->prepare(
+                'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ? AND type = "season"'
+            );
             $stmt->execute([$seasonId]);
-            $season = $stmt->fetch();
+            $season = SuperUserRating::normalize($stmt->fetch());
 
             if (!$season) {
                 return $this->jsonResponse($response, ['error' => 'Season not found'], 404);
@@ -105,9 +114,11 @@ class SeriesController
 
             // Get series info
             if ($season['series_id']) {
-                $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ?');
+                $stmt = $this->db->prepare(
+                    'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . ' FROM movies WHERE id = ?'
+                );
                 $stmt->execute([$season['series_id']]);
-                $season['series'] = $stmt->fetch();
+                $season['series'] = SuperUserRating::normalize($stmt->fetch());
 
                 // If the parent series is hidden and user is not admin, we cannot show the season either
                 if ($season['series']['hidden'] == 1 && $userRole !== 'admin') {
@@ -116,7 +127,8 @@ class SeriesController
             }
 
             // Get episodes with hidden filter
-            $episodeSql = 'SELECT * FROM movies WHERE season_id = ?';
+            $episodeSql = 'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE season_id = ?';
             if ($userRole !== 'admin') {
                 $episodeSql .= ' AND hidden = 0';
             }
@@ -124,7 +136,7 @@ class SeriesController
 
             $stmt = $this->db->prepare($episodeSql);
             $stmt->execute([$seasonId]);
-            $season['episodes'] = $stmt->fetchAll();
+            $season['episodes'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             return $this->jsonResponse($response, [
                 'success' => true,
@@ -151,9 +163,12 @@ class SeriesController
             }
 
             // Get episode
-            $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ? AND type = "episode"');
+            $stmt = $this->db->prepare(
+                'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ? AND type = "episode"'
+            );
             $stmt->execute([$episodeId]);
-            $episode = $stmt->fetch();
+            $episode = SuperUserRating::normalize($stmt->fetch());
 
             if (!$episode) {
                 return $this->jsonResponse($response, ['error' => 'Episode not found'], 404);
@@ -161,9 +176,12 @@ class SeriesController
 
             // Get season
             if ($episode['season_id']) {
-                $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ? AND type = "season"');
+                $stmt = $this->db->prepare(
+                    'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                    FROM movies WHERE id = ? AND type = "season"'
+                );
                 $stmt->execute([$episode['season_id']]);
-                $episode['season'] = $stmt->fetch();
+                $episode['season'] = SuperUserRating::normalize($stmt->fetch());
 
                 // If the parent season is hidden and user is not admin, we cannot show the episode either
                 if ($episode['season']['hidden'] == 1 && $userRole !== 'admin') {
@@ -173,9 +191,12 @@ class SeriesController
 
             // Get series info
             if ($episode['series_id']) {
-                $stmt = $this->db->prepare('SELECT * FROM movies WHERE id = ? AND type IN ("series", "miniseries")');
+                $stmt = $this->db->prepare(
+                    'SELECT movies.*, ' . SuperUserRating::selectColumn('movies') . '
+                    FROM movies WHERE id = ? AND type IN ("series", "miniseries")'
+                );
                 $stmt->execute([$episode['series_id']]);
-                $episode['series'] = $stmt->fetch();
+                $episode['series'] = SuperUserRating::normalize($stmt->fetch());
 
                 // If the parent series is hidden and user is not admin, we cannot show the episode either
                 if ($episode['series']['hidden'] == 1 && $userRole !== 'admin') {

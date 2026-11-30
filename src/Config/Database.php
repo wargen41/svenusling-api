@@ -109,6 +109,9 @@ class Database
             $existingTables = array_column($tables, 'name');
 
             if (in_array('movies', $existingTables)) {
+                if (in_array('reviews', $existingTables)) {
+                    $this->createReviewLookupIndex();
+                }
                 //error_log('✓ Tables already exist, skipping creation');
                 return;
             }
@@ -366,6 +369,8 @@ class Database
             ');
             error_log('✓ Reviews table created');
 
+            $this->createReviewLookupIndex();
+
             error_log('✓ All tables created successfully');
 
         } catch (PDOException $e) {
@@ -375,5 +380,12 @@ class Database
             error_log('✗ Exception in initializeTables: ' . $e->getMessage());
             throw $e;
         }
+    }
+
+    private function createReviewLookupIndex(): void
+    {
+        $this->connection->exec(
+            'CREATE INDEX IF NOT EXISTS idx_reviews_movie_user ON reviews (movie_id, user_id)'
+        );
     }
 }

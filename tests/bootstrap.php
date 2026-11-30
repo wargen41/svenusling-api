@@ -4,6 +4,7 @@ $testDirectory = sys_get_temp_dir() . '/svenusling-api-tests-' . bin2hex(random_
 define('DB_PATH', $testDirectory . '/data/database.sqlite');
 define('JWT_SECRET', 'phpunit-test-signing-key-not-for-production');
 define('JWT_ALGORITHM', 'HS256');
+define('API', ['SUPER_USER_ID' => '1']);
 
 require __DIR__ . '/../vendor/autoload.php';
 

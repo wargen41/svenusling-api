@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -32,9 +33,12 @@ class MovieQuotesController
             }
 
             // Verify movie exists
-            $stmt = $this->db->prepare('SELECT id, title FROM movies WHERE id = ?');
+            $stmt = $this->db->prepare(
+                'SELECT movies.id, movies.title, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ?'
+            );
             $stmt->execute([$movieId]);
-            $movie = $stmt->fetch();
+            $movie = SuperUserRating::normalize($stmt->fetch());
 
             if (!$movie) {
                 return $this->jsonResponse($response, ['error' => 'Movie not found'], 404);

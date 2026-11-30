@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -28,23 +29,26 @@ class NameController
             }
 
             $stmt = $this->db->prepare('
-            SELECT mp.person_id, mp.category, mp.role_name, mp.note, mp.movie_id, m.title AS movie_title, m.year AS movie_year
+            SELECT mp.person_id, mp.category, mp.role_name, mp.note, mp.movie_id,
+                m.title AS movie_title, m.year AS movie_year, '
+                . SuperUserRating::selectColumn('m') . '
             FROM movies_persons mp
             JOIN movies m ON mp.movie_id = m.id
             WHERE person_name = ?
             ');
             $stmt->execute([$name]);
-            $crew = $stmt->fetchAll();
+            $crew = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             $stmt = $this->db->prepare('
-            SELECT mt.*, m.title AS movie_title, m.year AS movie_year
+            SELECT mt.*, m.title AS movie_title, m.year AS movie_year,
+                ' . SuperUserRating::selectColumn('m') . '
             FROM movies_trivia mt
             JOIN movies m ON mt.movie_id = m.id
             WHERE (mt.sv LIKE ? OR mt.en LIKE ?)
             ');
             $searchTerm = '%' . $name . '%';
             $stmt->execute([$searchTerm, $searchTerm]);
-            $trivia = $stmt->fetchAll();
+            $trivia = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             return $this->jsonResponse($response, [
                 'success' => true,

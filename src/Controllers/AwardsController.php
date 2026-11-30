@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -78,25 +79,27 @@ class AwardsController
 
             // Get movie nominees/winners
             $stmt = $this->db->prepare('
-                SELECT am.*, m.title, m.year
+                SELECT am.*, m.title, m.year, '
+                . SuperUserRating::selectColumn('m') . '
                 FROM awards_movies am
                 LEFT JOIN movies m ON am.movie_id = m.id
                 WHERE am.award_id = ?
                 ORDER BY am.year DESC
             ');
             $stmt->execute([$awardId]);
-            $award['movie_nominations'] = $stmt->fetchAll();
+            $award['movie_nominations'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             // Get person nominees/winners
             $stmt = $this->db->prepare('
-                SELECT ap.*, m.title, m.year
+                SELECT ap.*, m.title, m.year, '
+                . SuperUserRating::selectColumn('m') . '
                 FROM awards_persons ap
                 LEFT JOIN movies m ON ap.movie_id = m.id
                 WHERE ap.award_id = ?
                 ORDER BY ap.year DESC
             ');
             $stmt->execute([$awardId]);
-            $award['person_nominations'] = $stmt->fetchAll();
+            $award['person_nominations'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             return $this->jsonResponse($response, [
                 'success' => true,

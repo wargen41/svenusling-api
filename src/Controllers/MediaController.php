@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -94,13 +95,14 @@ class MediaController
 
             // Get related movies
             $stmt = $this->db->prepare('
-                SELECT m.id, m.title, m.year, m.type
+                SELECT m.id, m.title, m.year, m.type, '
+                . SuperUserRating::selectColumn('m') . '
                 FROM movies m
                 JOIN media_movies mm ON mm.movie_id = m.id
                 WHERE mm.media_id = ?
             ');
             $stmt->execute([$mediaId]);
-            $media['movies'] = $stmt->fetchAll();
+            $media['movies'] = SuperUserRating::normalizeAll($stmt->fetchAll());
 
             // Get related persons
             $stmt = $this->db->prepare('

@@ -2,6 +2,7 @@
 namespace App\Controllers;
 
 use App\Config\Database;
+use App\Utils\SuperUserRating;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -28,9 +29,12 @@ class MoviePersonsController
             }
 
             // Verify movie exists and check visibility
-            $stmt = $this->db->prepare('SELECT id, title, hidden FROM movies WHERE id = ?');
+            $stmt = $this->db->prepare(
+                'SELECT movies.id, movies.title, movies.hidden, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ?'
+            );
             $stmt->execute([$movieId]);
-            $movie = $stmt->fetch();
+            $movie = SuperUserRating::normalize($stmt->fetch());
 
             if (!$movie) {
                 return $this->jsonResponse($response, ['error' => 'Movie not found'], 404);
@@ -63,10 +67,7 @@ class MoviePersonsController
             return $this->jsonResponse($response, [
                 'success' => true,
                 'data' => [
-                    'movie' => [
-                        'id' => $movie['id'],
-                        'title' => $movie['title']
-                    ],
+                    'movie' => array_intersect_key($movie, array_flip(['id', 'title', 'su_rating'])),
                     'persons' => $personsByCategory,
                     'count' => count($persons)
                 ]
@@ -97,9 +98,12 @@ class MoviePersonsController
             }
 
             // Verify movie exists and check visibility
-            $stmt = $this->db->prepare('SELECT id, title, hidden FROM movies WHERE id = ?');
+            $stmt = $this->db->prepare(
+                'SELECT movies.id, movies.title, movies.hidden, ' . SuperUserRating::selectColumn('movies') . '
+                FROM movies WHERE id = ?'
+            );
             $stmt->execute([$movieId]);
-            $movie = $stmt->fetch();
+            $movie = SuperUserRating::normalize($stmt->fetch());
 
             if (!$movie) {
                 return $this->jsonResponse($response, ['error' => 'Movie not found'], 404);
@@ -124,10 +128,7 @@ class MoviePersonsController
             return $this->jsonResponse($response, [
                 'success' => true,
                 'data' => [
-                    'movie' => [
-                        'id' => $movie['id'],
-                        'title' => $movie['title']
-                    ],
+                    'movie' => array_intersect_key($movie, array_flip(['id', 'title', 'su_rating'])),
                     'category' => $category,
                     'persons' => $persons,
                     'count' => count($persons)
