@@ -134,6 +134,7 @@
                         const restoreButton = document.createElement('button');
                         restoreButton.type = 'button';
                         restoreButton.textContent = 'Återställ utkast';
+                        restoreButton.hidden = true;
                         const discardButton = document.createElement('button');
                         discardButton.type = 'button';
                         discardButton.textContent = 'Radera lokalt utkast';
@@ -183,6 +184,7 @@
                         try {
                             if (localStorage.getItem(storageKey)) {
                                 status.textContent = 'Ett lokalt utkast finns tillgängligt.';
+                                restoreButton.hidden = false;
                                 discardButton.hidden = false;
                             }
                         } catch (error) {
