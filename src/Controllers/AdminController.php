@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 
+use App\Utils\AdminReturnTo;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Views\Twig;
@@ -24,6 +25,9 @@ class AdminController
             $response,
             'admin/login.html.twig',
             [
+                'return_to' => AdminReturnTo::sanitize(
+                    $request->getQueryParams()['return_to'] ?? null
+                ) ?? '/admin',
                 'pageTitle' => 'Logga in'
             ]
         );
@@ -35,6 +39,8 @@ class AdminController
     public function handleLogin(Request $request, Response $response): Response
     {
         $data = $request->getParsedBody();
+        $data = is_array($data) ? $data : [];
+        $returnTo = AdminReturnTo::sanitize($data['return_to'] ?? null) ?? '/admin';
 
         if (empty($data['email']) || empty($data['password'])) {
             return Twig::fromRequest($request)->render(
@@ -42,6 +48,7 @@ class AdminController
                 'admin/login.html.twig',
                 [
                     'error' => 'Både e-post och lösen måste vara ifyllda',
+                    'return_to' => $returnTo,
                     'pageTitle' => 'Logga in'
                 ]
             );
@@ -57,8 +64,7 @@ class AdminController
                 $_SESSION['jwt_token'] = $loginResponse['token'];
                 $_SESSION['user'] = $loginResponse['user'];
 
-                // Redirect to dashboard
-                $response = $response->withStatus(302)->withHeader('Location', '/admin');
+                $response = $response->withStatus(302)->withHeader('Location', $returnTo);
                 return $response;
             } else {
                 return Twig::fromRequest($request)->render(
@@ -66,6 +72,7 @@ class AdminController
                     'admin/login.html.twig',
                     [
                         'error' => 'Felaktiga inloggningsuppgifter',
+                        'return_to' => $returnTo,
                         'pageTitle' => 'Logga in'
                     ]
                 );
@@ -76,10 +83,23 @@ class AdminController
                 'admin/login.html.twig',
                 [
                     'error' => 'Inloggning misslyckades: ' . $e->getMessage(),
+                    'return_to' => $returnTo,
                     'pageTitle' => 'Logga in'
                 ]
             );
         }
+    }
+
+    public function sessionInfo(Request $request, Response $response): Response
+    {
+        $draftSavedKey = $_SESSION['draft_succeeded_key'] ?? null;
+        unset($_SESSION['draft_succeeded_key']);
+
+        return $this->jsonResponse($response, [
+            'userId' => (string) $request->getAttribute('user_id'),
+            'expiresAt' => (int) $request->getAttribute('session_expires_at'),
+            'draftSavedKey' => $draftSavedKey,
+        ])->withHeader('Cache-Control', 'no-store');
     }
 
     /**

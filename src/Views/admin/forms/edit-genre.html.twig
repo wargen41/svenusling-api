@@ -1,6 +1,6 @@
 {% extends "admin/forms/edit-base.html.twig" %}
 {% block content %}
-<form method="POST" action="/admin/genres/update">
+<form method="POST" action="/admin/genres/update" data-autosave-key="genre-{{ item.id }}">
     <input type="hidden" name="genre_id" value="{{ item.id }}">
     <fieldset>
         <legend>Redigera genre</legend>

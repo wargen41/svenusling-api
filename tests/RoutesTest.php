@@ -42,6 +42,17 @@ class RoutesTest extends TestCase
         );
     }
 
+    public function testAdminSessionInfoRouteRequiresAdminSession(): void
+    {
+        $response = $this->dispatch('GET', '/admin/session-info');
+
+        self::assertSame(302, $response->getStatusCode());
+        self::assertSame(
+            '/admin/login',
+            parse_url($response->getHeaderLine('Location'), PHP_URL_PATH)
+        );
+    }
+
     private function dispatch(
         string $method,
         string $uri,

@@ -1,6 +1,6 @@
 {% extends "admin/forms/new-base.html.twig" %}
 {% block content %}
-<form method="POST" action="/admin/persons/add">
+<form method="POST" action="/admin/persons/add" data-autosave-key="new-person">
     <fieldset>
         <legend>Ny person</legend>
         <div class="form-row">

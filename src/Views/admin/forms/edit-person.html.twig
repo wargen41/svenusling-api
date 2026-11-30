@@ -1,6 +1,6 @@
 {% extends "admin/forms/edit-base.html.twig" %}
 {% block content %}
-<form method="POST" action="/admin/persons/update">
+<form method="POST" action="/admin/persons/update" data-autosave-key="person-{{ item.id }}">
     <input type="hidden" name="person_id" value="{{ item.id }}">
     <fieldset>
         <legend>{{ item.name }}</legend>

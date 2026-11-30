@@ -1,5 +1,8 @@
 <?php
 
+ini_set('session.use_cookies', '0');
+ini_set('session.cache_limiter', '');
+
 $testDirectory = sys_get_temp_dir() . '/svenusling-api-tests-' . bin2hex(random_bytes(8));
 define('DB_PATH', $testDirectory . '/data/database.sqlite');
 define('JWT_SECRET', 'phpunit-test-signing-key-not-for-production');

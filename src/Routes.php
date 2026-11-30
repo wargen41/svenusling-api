@@ -142,6 +142,7 @@ class Routes
 
         // Admin pages
         $app->get('/admin', [AdminController::class, 'dashboard'])->add(new AdminAuthMiddleware());
+        $app->get('/admin/session-info', [AdminController::class, 'sessionInfo'])->add(new AdminAuthMiddleware());
         $app->get('/admin/login', [AdminController::class, 'loginPage']);
         $app->post('/admin/login', [AdminController::class, 'handleLogin']);
         $app->get('/admin/logout', [AdminController::class, 'logout']);

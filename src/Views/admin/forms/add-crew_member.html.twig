@@ -1,6 +1,6 @@
 {% extends "admin/forms/add-base.html.twig" %}
 {% block content %}
-<form method="POST" action="/admin/movies/crew/add">
+<form method="POST" action="/admin/movies/crew/add" data-autosave-key="movie-crew-add-{{ item.id }}-{{ category }}">
     <input type="hidden" name="redirect_url" value="{{ this_page }}">
     <input type="hidden" name="movie_id" value="{{ item.id }}">
     <input type="hidden" name="sequence_number" value="{{ new_sequence_number }}">

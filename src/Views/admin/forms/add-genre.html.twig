@@ -6,7 +6,7 @@
         <pre>ERROR item is null</pre>
 {% else %}
 
-<form method="POST" action="/admin/movies/genres/add">
+<form method="POST" action="/admin/movies/genres/add" data-autosave-key="movie-genre-add-{{ item.id }}">
     <input type="hidden" name="redirect_url" value="{{ this_page }}">
     <input type="hidden" name="movie_id" value="{{ item.id }}">
     <fieldset>

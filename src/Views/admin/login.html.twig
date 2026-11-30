@@ -6,6 +6,7 @@
 
 {% block mainContent %}
     <form method="POST" action="/admin/login">
+        <input type="hidden" name="return_to" value="{{ return_to|default('/admin') }}">
         <fieldset>
             <legend>Admininloggning</legend>
             <div class="form-row">

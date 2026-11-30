@@ -23,7 +23,7 @@
         <details{% if params.quick == 1 %} open{% endif %}>
             <summary><h2 id="snabbinmatning">Snabbinmatning</h2></summary>
                 <p>Filmer inmatade här är dolda tills du aktivt valt att publicera dem.</p>
-                <form method="post" action="/admin/movies/add">
+                <form method="post" action="/admin/movies/add" data-autosave-key="dashboard-quick-add">
                     <input type="hidden" name="redirect_url" value="{{ this_page }}?quick=1">
                     <fieldset>
                         <legend>Ny film</legend>

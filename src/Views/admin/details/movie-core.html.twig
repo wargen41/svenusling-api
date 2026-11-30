@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<form method="POST" action="/admin/movies/update">
+<form method="POST" action="/admin/movies/update" data-autosave-key="movie-core-{{ item.id }}">
     <input type="hidden" name="redirect_url" value="{{ this_page }}">
     <input type="hidden" name="movie_id" value="{{ item.id }}">
     <div class="form-row">
