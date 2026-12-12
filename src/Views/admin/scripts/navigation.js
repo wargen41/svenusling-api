@@ -1,5 +1,7 @@
 "use strict";
 
+/* Build page navigation from elements with data-tags */
+
 const navPoints = document.querySelectorAll("*[nav-point-label]");
 const pageNav = document.getElementById("page-nav");
 const navSections = {
@@ -17,6 +19,8 @@ navPoints.forEach((point) => {
   }
   navSections[section].push({ label, id });
 });
+
+console.log(navSections)
 
 Object.entries(navSections).forEach(([key, section]) => {
   const parent = document.createElement("section");
@@ -40,4 +44,21 @@ Object.entries(navSections).forEach(([key, section]) => {
     ul.appendChild(li);
   });
   pageNav.appendChild(parent);
+  console.log(parent)
+});
+
+/* Scroll using JavaScript to prevent location update */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
 });
