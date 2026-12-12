@@ -12,13 +12,11 @@ const navSections = {
 
 navPoints.forEach((element) => {
   const label = element.dataset.navPointLabel;
-  const id = encodeURIComponent(element.id);
-  console.log(id)
   const section = element.dataset.navPointSection || "";
   if (!Object.hasOwn(navSections, section)) {
     navSections[section] = [];
   }
-  navSections[section].push({ label, id, element });
+  navSections[section].push({ label, element });
 });
 
 Object.entries(navSections).forEach(([key, section]) => {
@@ -29,14 +27,10 @@ Object.entries(navSections).forEach(([key, section]) => {
   parent.appendChild(ul);
   section.forEach((item) => {
     const li = document.createElement("li");
-    const a = document.createElement("a");
     const button = document.createElement("button");
-    a.href = `#${item.id}`;
-    console.log(a)
-    /* Scroll using JavaScript to prevent location update */
     /* If the element is the summary of a details element, open the details */
     /* Also, hide the popover for some browsers */
-    a.addEventListener("click", function (e) {
+    button.addEventListener("click", function (e) {
       e.preventDefault();
 
       if (item.element) {
@@ -44,7 +38,7 @@ Object.entries(navSections).forEach(([key, section]) => {
           behavior: "smooth",
         });
         if (
-          item.element.parent &
+          item.element.parent &&
           (item.element.parent.nodeName === "SUMMARY")
         ) {
           item.element.parent.parent.open = true;
@@ -55,8 +49,7 @@ Object.entries(navSections).forEach(([key, section]) => {
     button.textContent = item.label;
     button.popoverTargetElement = pageNav;
     button.popoverTargetAction = "hide";
-    a.appendChild(button);
-    li.appendChild(a);
+    li.appendChild(button);
     ul.appendChild(li);
   });
   pageNav.appendChild(parent);
