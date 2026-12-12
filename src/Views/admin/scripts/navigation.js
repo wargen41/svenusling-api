@@ -26,12 +26,13 @@ Object.entries(navSections).forEach(([key, section]) => {
   const ul = document.createElement("ul");
   parent.appendChild(ul);
   section.forEach((item) => {
+    console.log(item)
     const li = document.createElement("li");
     const button = document.createElement("button");
     /* If the element is the summary of a details element, open the details */
     /* Also, hide the popover for some browsers */
     button.addEventListener("click", function (e) {
-      e.preventDefault();
+      //e.preventDefault();
 
       if (item.element) {
         item.element.scrollIntoView({
