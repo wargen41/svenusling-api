@@ -1,0 +1,20 @@
+{% extends "admin/base.html.twig" %}
+
+{% set categories = constant('OPT').PERSON_CATEGORIES %}
+
+{% block mainContent %}
+{% if item == null %}
+        <pre>ERROR item is null</pre>
+{% else %}
+
+{% set this_page = '/admin/persons/' ~ item.id %}
+
+    <article>
+        <h1>{{ item.title }}</h1>
+
+{% include "admin/details/person-core.html.twig" %}
+
+    </article>
+
+{% endif %}
+{% endblock %}

@@ -158,6 +158,7 @@ class Routes
 
         // Admin person routes
         $app->get('/admin/persons', [AdminController::class, 'personsPage'])->add(new AdminAuthMiddleware());
+        $app->get('/admin/persons/{id}', [AdminController::class, 'personDetails'])->add(new AdminAuthMiddleware());
         $app->post('/admin/persons/add', [AdminController::class, 'handleAddPerson'])->add(new AdminAuthMiddleware());
         $app->post('/admin/persons/update', [AdminController::class, 'handleUpdatePerson'])->add(new AdminAuthMiddleware());
         $app->post('/admin/persons/delete', [AdminController::class, 'handleDeletePerson'])->add(new AdminAuthMiddleware());
