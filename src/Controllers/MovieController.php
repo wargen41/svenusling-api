@@ -78,7 +78,7 @@ class MovieController
             // Select columns, based on requested detail level and user role
             $cols = ['id', 'title', 'year', 'type', 'rating', SuperUserRating::selectColumn('m')]; // Minimal
             if($details !== 'minimal'){
-                array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date');
+                array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date', 'upper(substr(sorting_title, 1, 1)) AS sorting_initial');
 
                 if($userRole === 'admin'){
                     array_push($cols, 'hidden', 'sorting_title', 'imdb_id');
@@ -204,7 +204,7 @@ class MovieController
             // Select columns, based on requested detail level and user role
             $cols = ['id', 'title', 'year', 'type', 'rating', SuperUserRating::selectColumn('m')]; // Minimal
             if($details !== 'minimal'){
-                array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date');
+                array_push($cols, 'sequence_number', 'sequence_number_2', 'year_2', 'original_title', 'description', 'added_date', 'upper(substr(sorting_title, 1, 1)) AS sorting_initial');
 
                 if($userRole === 'admin'){
                     array_push($cols, 'hidden', 'sorting_title', 'imdb_id');
@@ -538,8 +538,8 @@ class MovieController
 
             $stmt = $this->db->prepare('
                 INSERT INTO movies (
-                    hidden, added_date, type, series_id, season_id, 
-                    sequence_number, sequence_number_2, title, original_title, 
+                    hidden, added_date, type, series_id, season_id,
+                    sequence_number, sequence_number_2, title, original_title,
                     sorting_title, year, year_2, rating,
                     poster_image_id, large_image_id, imdb_id, description,
                     created_by, created_at, updated_at

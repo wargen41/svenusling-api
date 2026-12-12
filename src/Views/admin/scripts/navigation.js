@@ -20,8 +20,6 @@ navPoints.forEach((point) => {
   navSections[section].push({ label, id });
 });
 
-console.log(navSections)
-
 Object.entries(navSections).forEach(([key, section]) => {
   const parent = document.createElement("section");
   parent.classList.add("content");
@@ -44,10 +42,10 @@ Object.entries(navSections).forEach(([key, section]) => {
     ul.appendChild(li);
   });
   pageNav.appendChild(parent);
-  console.log(parent)
 });
 
 /* Scroll using JavaScript to prevent location update */
+/* If the element is the summary of a details element, open the details */
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -59,6 +57,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             targetElement.scrollIntoView({
                 behavior: 'smooth'
             });
+          if (targetElement.parent & targetElement.parent.nodeName === "SUMMARY") {
+            targetElement.parent.parent.open = true;
+          }
         }
     });
 });
