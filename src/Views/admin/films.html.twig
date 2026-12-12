@@ -20,10 +20,12 @@
             {% if movies|length > 0 %}<div class="counter">{{ movies|length }}</div>{% endif %}
 
             <div class="items">
+            {% set previous = null %}
             {% for item in movies %}
             {# {% set pop_id = "edit-form-" ~ item.id %}
             <button class="movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" popovertarget="{{ pop_id }}">{{ item.title }}</button> #}
-            <a class="button movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" href="{{ '/admin/movies/' ~ item.id }}" data-nav-point-label="{{ item.sorting_initial }}">{{ item.title }}</a>
+            <a class="button movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" href="{{ '/admin/movies/' ~ item.id }}"{% if loop.first or item.sorting_initial != previous %} data-nav-point-label="{{ item.sorting_initial }}" data-nav-point-section="Initial"{% endif %}>{{ item.title }}</a>
+            {% set previous = item.sorting_initial %}
             {% endfor %}
             </div>
         </div>
