@@ -1585,7 +1585,7 @@ nav[popover] > .content > form > * + * {
 #page-nav [data-list-name=""] li {
   font-size: 100%;
 }
-#page-nav [data-list-name=Initial] ul {
+#page-nav [data-list-name=Initial] {
   display: grid;
   grid-template-columns: min-content min-content min-content;
 }

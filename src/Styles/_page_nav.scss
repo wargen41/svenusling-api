@@ -42,11 +42,8 @@
 
     [data-list-name="Initial"]
     {
-        ul
-        {
-            display: grid;
-            grid-template-columns: min-content min-content min-content;
-        }
+        display: grid;
+        grid-template-columns: min-content min-content min-content;
     }
 
 }
