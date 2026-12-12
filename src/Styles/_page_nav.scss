@@ -8,6 +8,8 @@
 
 #page-nav
 {
+    min-width: unset;
+
     inset: unset;
     position-anchor: --page-nav-button;
     top: anchor(bottom);
@@ -30,7 +32,7 @@
         // }
     }
 
-    section[data-list-name=""]
+    [data-list-name=""]
     {
         li
         {

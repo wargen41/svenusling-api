@@ -1571,6 +1571,7 @@ nav[popover] > .content > form > * + * {
 }
 
 #page-nav {
+  min-width: unset;
   inset: unset;
   position-anchor: --page-nav-button;
   top: anchor(bottom);
@@ -1582,7 +1583,7 @@ nav[popover] > .content > form > * + * {
 #page-nav li {
   font-size: 80%;
 }
-#page-nav section[data-list-name=""] li {
+#page-nav [data-list-name=""] li {
   font-size: 100%;
 }
 
