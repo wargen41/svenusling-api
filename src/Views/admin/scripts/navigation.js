@@ -13,6 +13,7 @@ const navSections = {
 navPoints.forEach((element) => {
   const label = element.dataset.navPointLabel;
   const id = encodeURIComponent(element.id);
+  console.log(id)
   const section = element.dataset.navPointSection || "";
   if (!Object.hasOwn(navSections, section)) {
     navSections[section] = [];
@@ -31,6 +32,7 @@ Object.entries(navSections).forEach(([key, section]) => {
     const a = document.createElement("a");
     const button = document.createElement("button");
     a.href = `#${item.id}`;
+    console.log(a)
     /* Scroll using JavaScript to prevent location update */
     /* If the element is the summary of a details element, open the details */
     /* Also, hide the popover for some browsers */
