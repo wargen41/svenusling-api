@@ -6,7 +6,7 @@ const navPoints = document.querySelectorAll("*[data-nav-point-label]");
 const pageNav = document.getElementById("page-nav");
 const navSections = {
   "": [
-    { label: "Upp!", id: "header" }
+    { label: "Upp!", element: document.getElementById("header") }
   ]
 };
 
@@ -26,7 +26,6 @@ Object.entries(navSections).forEach(([key, section]) => {
   const ul = document.createElement("ul");
   parent.appendChild(ul);
   section.forEach((item) => {
-    console.log(item)
     const li = document.createElement("li");
     const button = document.createElement("button");
     /* If the element is the summary of a details element, open the details */
