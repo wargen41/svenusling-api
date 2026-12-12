@@ -28,6 +28,7 @@ a, button, summary, label[for]:not([for=""]), input[type=submit], input[type=but
 }
 
 button {
+  appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
 }
@@ -874,34 +875,20 @@ body .form-row {
   flex-wrap: wrap;
   justify-content: space-between;
 }
-body {
-  /* Allow the label to grow and shrink */
-}
 body .form-row label {
   flex: auto;
   display: flex;
   align-items: center;
   gap: 0.3em;
 }
-body {
-  /* But where the input has a [size] attribute, do not use flexible size */
-  /* As well as checkboxes */
-}
 body .form-row label:has(input[size]),
 body .form-row label:has(input[type=checkbox]) {
   flex: initial;
-}
-body {
-  /* All inputs expand to fill their label */
 }
 body .form-row label input,
 body .form-row label select {
   width: 100%;
   box-sizing: border-box;
-}
-body {
-  /* But inputs with a [size] attribute keep their natural size */
-  /* As well as checkboxes */
 }
 body .form-row input[size],
 body .form-row label input[type=checkbox] {
@@ -1589,15 +1576,13 @@ nav[popover] > .content > form > * + * {
   top: anchor(bottom);
   left: anchor(left);
   background-color: transparent;
-  backdrop-filter: blur(12px);
   border: none;
 }
 #page-nav li {
-  width: 100%;
+  font-size: 80%;
 }
-#page-nav li a {
-  display: inline-block;
-  width: 100%;
+#page-nav section[data-section-name=""] li {
+  font-size: 100%;
 }
 
 /* #page-nav

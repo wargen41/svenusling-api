@@ -164,7 +164,7 @@ body
         justify-content: space-between;
     }
 
-    /* Allow the label to grow and shrink */
+    // Allow the label to grow and shrink
     .form-row label
     {
         flex: auto;
@@ -173,15 +173,15 @@ body
         gap: (0.6 * $inline-relative-phrasing-margin);
     }
 
-    /* But where the input has a [size] attribute, do not use flexible size */
-    /* As well as checkboxes */
+    // But where the input has a [size] attribute, do not use flexible size
+    // As well as checkboxes
     .form-row label:has(input[size]),
     .form-row label:has(input[type=checkbox])
     {
         flex: initial;
     }
 
-    /* All inputs expand to fill their label */
+    // All inputs expand to fill their label
     .form-row label input,
     .form-row label select
     {
@@ -189,8 +189,8 @@ body
         box-sizing: border-box;
     }
 
-    /* But inputs with a [size] attribute keep their natural size */
-    /* As well as checkboxes */
+    // But inputs with a [size] attribute keep their natural size
+    // As well as checkboxes
     .form-row input[size],
     .form-row label input[type=checkbox]
     {

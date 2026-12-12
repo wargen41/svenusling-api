@@ -22,7 +22,7 @@ navPoints.forEach((element) => {
 Object.entries(navSections).forEach(([key, section]) => {
   const parent = document.createElement("section");
   parent.classList.add("content");
-  parent.title = key;
+  parent.dataset.sectionName = key;
   const ul = document.createElement("ul");
   parent.appendChild(ul);
   section.forEach((item) => {
@@ -31,8 +31,6 @@ Object.entries(navSections).forEach(([key, section]) => {
     /* If the element is the summary of a details element, open the details */
     /* Also, hide the popover for some browsers */
     button.addEventListener("click", function (e) {
-      //e.preventDefault();
-
       if (item.element) {
         item.element.scrollIntoView({
           behavior: "smooth",
@@ -54,21 +52,3 @@ Object.entries(navSections).forEach(([key, section]) => {
   });
   pageNav.appendChild(parent);
 });
-
-// document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-//     anchor.addEventListener('click', function (e) {
-//         e.preventDefault();
-//
-//         const targetId = this.getAttribute('href');
-//         const targetElement = document.querySelector(targetId);
-//
-//         if (targetElement) {
-//             targetElement.scrollIntoView({
-//                 behavior: 'smooth'
-//             });
-//           if (targetElement.parent & targetElement.parent.nodeName === "SUMMARY") {
-//             targetElement.parent.parent.open = true;
-//           }
-//         }
-//     });
-// });

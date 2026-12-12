@@ -14,20 +14,30 @@
     left: anchor(left);
 
     background-color: transparent;
-    backdrop-filter: blur(12px);
+    // backdrop-filter: blur(12px);
 
     border: none;
 
     li
     {
-        width: 100%;
+        // width: 100%;
+        font-size: 80%;
 
-        a
+        // button
+        // {
+            // display: inline-block;
+            // width: 100%;
+        // }
+    }
+
+    section[data-section-name=""]
+    {
+        li
         {
-            display: inline-block;
-            width: 100%;
+            font-size: 100%;
         }
     }
+
 }
 
 /* #page-nav
