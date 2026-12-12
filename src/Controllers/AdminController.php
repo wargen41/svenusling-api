@@ -550,6 +550,56 @@ class AdminController
     }
 
     /**
+     * Person details (protected)
+     */
+    public function personDetails(Request $request, Response $response, array $args): Response
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $user = $_SESSION['user'] ?? null;
+        $token = $_SESSION['jwt_token'] ?? null;
+
+        // Get message from session if exists
+        $message = $_SESSION['message'] ?? null;
+        $messageType = $_SESSION['message_type'] ?? null;
+        unset($_SESSION['message']);
+        unset($_SESSION['message_type']);
+
+        try {
+            $personId = $args['id'] ?? null;
+
+            // Fetch person from API
+            $person = $this->callApiGet("/persons/$personId", $token);
+
+            return Twig::fromRequest($request)->render(
+                $response,
+                'admin/person-details.html.twig',
+                [
+                    'user' => $user,
+                    'item' => $person['data'],
+                    'message' => $message,
+                    'message_type' => $messageType,
+                    'pageTitle' => $person['data']['name']
+                ]
+            );
+        } catch (\Exception $e) {
+            error_log('Error in personDetails: ' . $e->getMessage());
+            return Twig::fromRequest($request)->render(
+                $response,
+                'admin/person-details.html.twig',
+                [
+                    'user' => $user,
+                    'message' => 'Failed to load person: ' . $e->getMessage(),
+                    'message_type' => 'error',
+                    'pageTitle' => 'Ett fel uppstod'
+                ]
+            );
+        }
+    }
+
+    /**
      * Handle add movie form submission
      */
     public function handleAddMovie(Request $request, Response $response): Response
