@@ -948,8 +948,8 @@ body ul.inset li ul {
   padding-left: 0.6em;
 }
 
-html [id] {
-  scroll-margin-top: 5rem;
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
