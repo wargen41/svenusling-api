@@ -18,7 +18,7 @@ navPoints.forEach((point) => {
   navSections[section].push({ label, id });
 });
 
-navSections.forEach(([key, section]) => {
+Object.entries(navSections).forEach(([key, section]) => {
   const parent = document.createElement("section");
   parent.classList.add("content");
   parent.title = key;
