@@ -1582,7 +1582,7 @@ nav[popover] > .content > form > * + * {
 #page-nav li {
   font-size: 80%;
 }
-#page-nav section[data-section-name=""] li {
+#page-nav section[data-list-name=""] li {
   font-size: 100%;
 }
 

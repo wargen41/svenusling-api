@@ -27,7 +27,7 @@ Object.entries(navSections).forEach(([key, section]) => {
   // parent.classList.add("content");
   // parent.dataset.sectionName = key;
   const ul = document.createElement("ul");
-  ul.dataset.sectionName = key;
+  ul.dataset.listName = key;
   container.appendChild(ul);
   section.forEach((item) => {
     const li = document.createElement("li");
