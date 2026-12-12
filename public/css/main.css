@@ -1577,6 +1577,7 @@ nav[popover] > .content > form > * + * {
   left: anchor(left);
   background-color: transparent;
   border: none;
+  box-shadow: none;
 }
 #page-nav li {
   font-size: 80%;
