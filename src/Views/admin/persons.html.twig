@@ -28,16 +28,17 @@
 
             <div class="items">
             {% for item in persons %}
-            {% set pop_id = "edit-form-" ~ item.id %}
-            <button class="vip {{ item.category }}" popovertarget="{{ pop_id }}">{{ item.name }}</button>
+            {# {% set pop_id = "edit-form-" ~ item.id %}
+            <button class="vip {{ item.category }}" popovertarget="{{ pop_id }}">{{ item.name }}</button> #}
+            <a class="button vip {{ item.category }}" href="{{ '/admin/persons/' ~ item.id }}">{{ item.name }}</a>
             {% endfor %}
             </div>
         </div>
 
-        {% for item in persons %}
+        {# {% for item in persons %}
         {% set pop_id = "edit-form-" ~ item.id %}
         {% include "admin/forms/edit-person.html.twig" %}
-        {% endfor %}
+        {% endfor %} #}
 
     </article>
 

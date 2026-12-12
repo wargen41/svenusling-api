@@ -21,17 +21,18 @@
 
             <div class="items">
             {% for item in movies %}
-            {% set pop_id = "edit-form-" ~ item.id %}
-            <button class="movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" popovertarget="{{ pop_id }}">{{ item.title }}</button>
+            {# {% set pop_id = "edit-form-" ~ item.id %}
+            <button class="movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" popovertarget="{{ pop_id }}">{{ item.title }}</button> #}
+            <a class="button movie {{ item.type }}{% if item.hidden == 1 %} hidden{% endif %}" href="{{ '/admin/movies/' ~ item.id }}">{{ item.title }}</a>
             {% endfor %}
             </div>
         </div>
 
-        {% for item in movies %}
+        {# {% for item in movies %}
         {% set pop_id = "edit-form-" ~ item.id %}
         {% set pop_title = item.title %}
         {% include "admin/forms/edit-movie.html.twig" %}
-        {% endfor %}
+        {% endfor %} #}
 
 
     </article>
