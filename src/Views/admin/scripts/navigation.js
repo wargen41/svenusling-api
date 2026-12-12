@@ -2,7 +2,7 @@
 
 /* Build page navigation from elements with data-tags */
 
-const navPoints = document.querySelectorAll("*[nav-point-label]");
+const navPoints = document.querySelectorAll("*[data-nav-point-label]");
 const pageNav = document.getElementById("page-nav");
 const navSections = {
   "": [
