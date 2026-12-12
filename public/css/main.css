@@ -1571,20 +1571,23 @@ nav[popover] > .content > form > * + * {
 }
 
 #page-nav {
-  min-width: unset;
   inset: unset;
   position-anchor: --page-nav-button;
   top: anchor(bottom);
   left: anchor(left);
   background-color: transparent;
-  backdrop-filter: blur(12px);
   border: none;
 }
 #page-nav li {
   font-size: 80%;
+  backdrop-filter: blur(12px);
 }
 #page-nav [data-list-name=""] li {
   font-size: 100%;
+}
+#page-nav [data-list-name=Initial] ul {
+  display: grid;
+  grid-template-columns: min-content min-content min-content;
 }
 
 /* #page-nav

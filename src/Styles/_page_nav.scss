@@ -8,15 +8,13 @@
 
 #page-nav
 {
-    min-width: unset;
-
     inset: unset;
     position-anchor: --page-nav-button;
     top: anchor(bottom);
     left: anchor(left);
 
     background-color: transparent;
-    backdrop-filter: blur(12px);
+    // backdrop-filter: blur(12px);
 
     border: none;
 
@@ -24,6 +22,8 @@
     {
         // width: 100%;
         font-size: 80%;
+
+        backdrop-filter: blur(12px);
 
         // button
         // {
@@ -37,6 +37,15 @@
         li
         {
             font-size: 100%;
+        }
+    }
+
+    [data-list-name="Initial"]
+    {
+        ul
+        {
+            display: grid;
+            grid-template-columns: min-content min-content min-content;
         }
     }
 
