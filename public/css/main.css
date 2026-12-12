@@ -1579,6 +1579,9 @@ nav[popover] > .content > form > * + * {
   border: none;
   box-shadow: none;
 }
+#page-nav::backdrop {
+  backdrop-filter: none;
+}
 #page-nav li {
   font-size: 80%;
   backdrop-filter: blur(12px);
