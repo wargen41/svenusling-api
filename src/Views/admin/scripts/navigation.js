@@ -19,12 +19,16 @@ navPoints.forEach((element) => {
   navSections[section].push({ label, element });
 });
 
+const container = document.createElement("section");
+container.classList.add("content");
+
 Object.entries(navSections).forEach(([key, section]) => {
-  const parent = document.createElement("section");
-  parent.classList.add("content");
-  parent.dataset.sectionName = key;
+  // const parent = document.createElement("section");
+  // parent.classList.add("content");
+  // parent.dataset.sectionName = key;
   const ul = document.createElement("ul");
-  parent.appendChild(ul);
+  ul.dataset.sectionName = key;
+  container.appendChild(ul);
   section.forEach((item) => {
     const li = document.createElement("li");
     const button = document.createElement("button");
@@ -50,5 +54,5 @@ Object.entries(navSections).forEach(([key, section]) => {
     li.appendChild(button);
     ul.appendChild(li);
   });
-  pageNav.appendChild(parent);
+  pageNav.appendChild(container);
 });

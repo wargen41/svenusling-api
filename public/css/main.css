@@ -1576,6 +1576,7 @@ nav[popover] > .content > form > * + * {
   top: anchor(bottom);
   left: anchor(left);
   background-color: transparent;
+  backdrop-filter: blur(12px);
   border: none;
 }
 #page-nav li {
