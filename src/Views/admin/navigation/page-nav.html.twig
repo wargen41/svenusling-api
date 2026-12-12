@@ -1,10 +1,12 @@
 <nav popover class="menu" id="page-nav">
+    {# Lös detta med data-attribut och JavaScript istället #}
+
     {# <header>
         <nav>
             <button popovertarget="page-nav" popovertargetaction="hide"><span aria-hidden="true">×</span></button>
         </nav>
     </header> #}
-    {% if page_nav is not defined %}{% set page_nav = {} %}{% endif %}
+    {# {% if page_nav is not defined %}{% set page_nav = {} %}{% endif %}
     {% set static_nav = {
         'Generell sidnavigering': { items: [
     { label: 'Upp!', id: 'header' },
@@ -21,5 +23,5 @@
             {% endfor %}
         </ul>
     </section>
-    {% endfor %}
+    {% endfor %} #}
 </nav>
