@@ -63,7 +63,6 @@ if (adminPage) {
           encodeURIComponent(location.pathname),
           encodeURIComponent(formIdentity),
         ].join(":");
-        console.log(form.parentNode)
 
         const status = document.createElement("p");
         status.className = "draft-status";
@@ -196,8 +195,7 @@ if (adminPage) {
         let saveTimer;
         let dirty = false;
         //status.after(draftActions);
-        console.log(form.parent)
-        if (form.parent.nodeName === "FIELDSET") {
+        if (form.parentNode.nodeName === "FIELDSET") {
           form.prepend(draftActions);
         }
 
