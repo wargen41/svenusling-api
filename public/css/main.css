@@ -784,6 +784,11 @@ body fieldset {
   border-radius: 0.4rem;
   border-width: var(--border-width);
 }
+body fieldset > .draft-actions {
+  position: absolute;
+  top: 0.3rem;
+  right: 1rem;
+}
 body fieldset > legend {
   border-radius: 10em;
   padding-inline: 1em;
@@ -924,12 +929,6 @@ body .actions > li > *[type=submit] {
   body .actions > li > *[type=submit] {
     width: 100%;
   }
-}
-
-.draft-actions {
-  position: absolute;
-  top: 0.3rem;
-  right: 1rem;
 }
 
 body ul.inset {

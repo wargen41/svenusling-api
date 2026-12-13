@@ -34,6 +34,13 @@ body
         border-radius: (0.4 * $BP);
         border-width: $fieldset-border-width;
 
+        > .draft-actions
+        {
+            position: absolute;
+            top: map.get(var.$fieldset, 'top-padding');
+            right: map.get(var.$fieldset, 'inline-padding');
+        }
+
         > legend
         {
             border-radius: $pill-shape;
@@ -235,11 +242,4 @@ body
             }
         }
     }
-}
-
-.draft-actions
-{
-    position: absolute;
-    top: map.get(var.$fieldset, 'top-padding');
-    right: map.get(var.$fieldset, 'inline-padding');
 }
