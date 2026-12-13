@@ -1595,8 +1595,8 @@ nav[popover] > .content > form > * + * {
   grid-template-columns: min-content min-content min-content;
 }
 #page-nav .initial li {
-  padding-block: 0.3em;
-  padding-inline: 0.3em;
+  padding-block: 0.11em;
+  padding-inline: 0.11em;
 }
 
 :root {

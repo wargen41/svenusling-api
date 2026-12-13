@@ -1,8 +1,6 @@
 @use 'sass:map';
 @use 'vars' as var;
 
-$block-relative-box-padding: map.get(var.$padding, 'block-relative-box');
-
 #page-nav-button
 {
     anchor-name: --page-nav-button;
@@ -49,8 +47,8 @@ $block-relative-box-padding: map.get(var.$padding, 'block-relative-box');
 
         li
         {
-            padding-block: $block-relative-box-padding;
-            padding-inline: $block-relative-box-padding;
+            padding-block: 0.11em;
+            padding-inline: 0.11em;
         }
     }
 
