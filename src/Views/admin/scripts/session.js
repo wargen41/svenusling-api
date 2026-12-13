@@ -194,7 +194,10 @@ if (adminPage) {
         draftActions.setAttribute("style", "position: absolute; top: 0.3em; right: 0.3em;");
         let saveTimer;
         let dirty = false;
-        status.after(draftActions);
+        //status.after(draftActions);
+        if (form.parent.nodeName === "FIELDSET") {
+          form.prepend(draftActions);
+        }
 
         const discardDraft = () => {
           try {
