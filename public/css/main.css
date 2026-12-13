@@ -798,6 +798,9 @@ body fieldset > .draft-actions button {
 body fieldset > .draft-actions button img {
   height: 1em;
 }
+body fieldset > .draft-actions button img + img {
+  margin-right: 0.25em;
+}
 body fieldset > legend {
   border-radius: 10em;
   padding-inline: 1em;
