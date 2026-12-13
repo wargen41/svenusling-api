@@ -69,6 +69,19 @@ if (adminPage) {
           "Utkast sparas bara i den här webbläsaren. Radera det på en delad dator.";
         form.prepend(status);
 
+        const statusText = "Sparat i databasen";
+        const statusIcon = document.createElement("img");
+        const submitButton = form.querySelector("button[type=submit]");
+        if (submitButton) {
+          statusIcon.classList.add("save-status");
+          statusIcon.setAttribute("role", "status");
+          statusIcon.setAttribute("src", "https://svenusling.se/assets/check.webp");
+          statusIcon.setAttribute("style", "width: 1em;position: absolute;top: 50%;translate: -0.17em -50%;");
+          statusIcon.setAttribute("alt", statusText);
+          statusIcon.setAttribute("title", statusText);
+          submitButton.appendChild(statusIcon);
+        }
+
         const controls = () =>
           Array.from(form.elements).filter((control) => {
             const type = (control.type || "").toLowerCase();

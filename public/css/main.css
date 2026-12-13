@@ -833,6 +833,7 @@ body .button {
   white-space: nowrap;
   text-overflow: ellipsis;
   box-sizing: border-box;
+  position: relative;
 }
 body .rating {
   height: auto;
