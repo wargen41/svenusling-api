@@ -789,6 +789,13 @@ body fieldset > .draft-actions {
   top: 0.3rem;
   right: 1rem;
 }
+body fieldset > .draft-actions button {
+  background: none;
+  padding: 0;
+}
+body fieldset > .draft-actions button img {
+  width: 1em;
+}
 body fieldset > legend {
   border-radius: 10em;
   padding-inline: 1em;

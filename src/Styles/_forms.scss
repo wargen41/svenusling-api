@@ -39,6 +39,17 @@ body
             position: absolute;
             top: map.get(var.$fieldset, 'top-padding');
             right: map.get(var.$fieldset, 'inline-padding');
+
+            button
+            {
+                background: none;
+                padding: 0;
+
+                img
+                {
+                    width: 1em;
+                }
+            }
         }
 
         > legend
