@@ -191,7 +191,6 @@ if (adminPage) {
         discardButton.appendChild(discardIcon);
         const draftActions = document.createElement("span");
         draftActions.className = "draft-actions";
-        draftActions.setAttribute("style", "position: absolute; top: 0.3em; right: 0.3em;");
         let saveTimer;
         let dirty = false;
         //status.after(draftActions);
