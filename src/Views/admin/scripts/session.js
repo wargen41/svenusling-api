@@ -67,9 +67,8 @@ if (adminPage) {
         const status = document.createElement("p");
         status.className = "draft-status";
         status.setAttribute("role", "status");
-        status.textContent =
-          "Utkast sparas bara i den här webbläsaren. Radera det på en delad dator.";
-        form.prepend(status);
+        status.textContent = "&nbsp;";
+        form.before(status);
 
         let statusText = "Sparat i databasen";
         const statusIcon = document.createElement("img");
@@ -196,7 +195,7 @@ if (adminPage) {
         // if (form.parentNode.nodeName === "FIELDSET") {
         //   form.parentNode.prepend(draftActions);
         // }
-        form.before(draftActions);
+        status.after(draftActions);
 
         const discardDraft = () => {
           try {
