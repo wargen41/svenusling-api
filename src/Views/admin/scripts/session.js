@@ -69,14 +69,14 @@ if (adminPage) {
           "Utkast sparas bara i den här webbläsaren. Radera det på en delad dator.";
         form.prepend(status);
 
-        const statusText = "Sparat i databasen";
+        let statusText = "Sparat i databasen";
         const statusIcon = document.createElement("img");
         const submitButton = form.querySelector("button[type=submit]");
         if (submitButton) {
           statusIcon.classList.add("save-status");
           statusIcon.setAttribute("role", "status");
           statusIcon.setAttribute("src", "https://svenusling.se/assets/check.webp");
-          statusIcon.setAttribute("style", "width: 1em;position: absolute;top: 50%;translate: -0.17em -50%;");
+          statusIcon.setAttribute("style", "width: 1em;position: absolute;top: 50%;translate: -0.17em -50%; cursor: help;");
           statusIcon.setAttribute("alt", statusText);
           statusIcon.setAttribute("title", statusText);
           submitButton.appendChild(statusIcon);
@@ -126,6 +126,13 @@ if (adminPage) {
               }),
             );
             status.textContent = "Utkast sparat lokalt i den här webbläsaren.";
+            statusText = "Lokala ändringar inte sparade i databasen";
+            if (submitButton) {
+              statusIcon.setAttribute("src", "https://svenusling.se/assets/draft.webp");
+              statusIcon.setAttribute("alt", statusText);
+              statusIcon.setAttribute("title", statusText);
+            }
+
             discardButton.hidden = false;
           } catch (error) {
             status.textContent =
