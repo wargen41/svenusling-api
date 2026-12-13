@@ -792,6 +792,7 @@ body fieldset > .draft-actions {
 body fieldset > .draft-actions button {
   background: none;
   padding: 0.075em 0.3em;
+  margin: 0;
   min-width: unset;
   height: auto;
 }
