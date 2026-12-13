@@ -43,11 +43,13 @@ body
             button
             {
                 background: none;
-                padding: 0;
+                padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
+                min-width: unset;
+                height: auto;
 
                 img
                 {
-                    width: 1em;
+                    height: 1em;
                 }
             }
         }

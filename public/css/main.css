@@ -791,10 +791,12 @@ body fieldset > .draft-actions {
 }
 body fieldset > .draft-actions button {
   background: none;
-  padding: 0;
+  padding: 0.075em 0.3em;
+  min-width: unset;
+  height: auto;
 }
 body fieldset > .draft-actions button img {
-  width: 1em;
+  height: 1em;
 }
 body fieldset > legend {
   border-radius: 10em;
