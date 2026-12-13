@@ -178,22 +178,21 @@ if (adminPage) {
         restoreButton.type = "button";
         restoreButton.hidden = true;
         restoreIcon.setAttribute("src", iconDirectory + "502700-history.svg");
-        restoreIcon.setAttribute("alt", "Återställ lokalt sparade ändringar");
-        restoreIcon.setAttribute("title", "Återställ lokalt sparade ändringar");
+        restoreIcon.setAttribute("alt", "Läs in lokalt sparade ändringar");
+        restoreIcon.setAttribute("title", "Läs in lokalt sparade ändringar");
         restoreButton.appendChild(restoreIcon);
         const discardButton = document.createElement("button");
         const discardIcon = document.createElement("img");
         discardButton.type = "button";
         discardButton.hidden = true;
         discardIcon.setAttribute("src", iconDirectory + "502606-delete-3.svg");
-        discardIcon.setAttribute("alt", "Radera lokala ändringar och återställ till värden sparade i databasen");
-        discardIcon.setAttribute("title", "Radera lokala ändringar och återställ till värden sparade i databasen");
+        discardIcon.setAttribute("alt", "Radera lokala ändringar och återställ till databasvärden");
+        discardIcon.setAttribute("title", "Radera lokala ändringar och återställ till databasvärden");
         discardButton.appendChild(discardIcon);
         const draftActions = document.createElement("span");
         draftActions.className = "draft-actions";
         let saveTimer;
         let dirty = false;
-        //status.after(draftActions);
         if (form.parentNode.nodeName === "FIELDSET") {
           form.parentNode.prepend(draftActions);
         }
@@ -206,7 +205,8 @@ if (adminPage) {
             }
             form.reset();
             dirty = false;
-            status.textContent = "Det lokala utkastet har raderats.";
+            //status.textContent = "Det lokala utkastet har raderats.";
+            status.textContent = "";
             restoreButton.remove();
             discardButton.hidden = true;
           } catch (error) {
@@ -224,8 +224,9 @@ if (adminPage) {
             }
             restoreDraft(draft);
             dirty = true;
-            status.textContent =
-              "Utkast återställt. Fortsatta ändringar sparas lokalt.";
+            status.textContent = "";
+            // status.textContent =
+            //   "Utkast återställt. Fortsatta ändringar sparas lokalt.";
             restoreButton.remove();
             discardButton.hidden = false;
           } catch (error) {
