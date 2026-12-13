@@ -63,7 +63,7 @@ if (adminPage) {
           encodeURIComponent(location.pathname),
           encodeURIComponent(formIdentity),
         ].join(":");
-        console.log(form)
+        console.log(form.parentNode)
 
         const status = document.createElement("p");
         status.className = "draft-status";
