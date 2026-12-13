@@ -288,7 +288,7 @@ body {
   --color-on-secondary-container-feather: light-dark(var(--color-secondary-30), var(--color-secondary-70));
   --color-tertiary-default: var(--color-tertiary-50);
   --color-on-tertiary-default: light-dark(var(--color-tertiary-0), var(--color-tertiary-100));
-  --color-tertiary-container-default: var(--color-tertiary-70);
+  --color-tertiary-container-default: light-dark(var(--color-tertiary-70), var(--color-tertiary-30));
   --color-on-tertiary-container-default: light-dark(var(--color-tertiary-30), var(--color-tertiary-70));
   --color-secondary-feather: var(--color-tertiary-70);
   --color-on-secondary-feather: light-dark(var(--color-tertiary-0), var(--color-tertiary-100));
