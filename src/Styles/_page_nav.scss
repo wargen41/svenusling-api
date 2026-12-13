@@ -27,6 +27,8 @@
     {
         font-size: 80%;
         width: min-content;
+        padding-block: 0.11em;
+        padding-inline: 0.11em;
 
         backdrop-filter: blur(12px);
     }
@@ -45,11 +47,11 @@
         display: grid;
         grid-template-columns: min-content min-content min-content;
 
-        li
-        {
-            padding-block: 0.11em;
-            padding-inline: 0.11em;
-        }
+        // li
+        // {
+        //     padding-block: 0.11em;
+        //     padding-inline: 0.11em;
+        // }
     }
 
 }

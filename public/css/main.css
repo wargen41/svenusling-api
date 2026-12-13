@@ -1585,6 +1585,8 @@ nav[popover] > .content > form > * + * {
 #page-nav li {
   font-size: 80%;
   width: min-content;
+  padding-block: 0.11em;
+  padding-inline: 0.11em;
   backdrop-filter: blur(12px);
 }
 #page-nav [data-list-name=""] li {
@@ -1593,10 +1595,6 @@ nav[popover] > .content > form > * + * {
 #page-nav .initial {
   display: grid;
   grid-template-columns: min-content min-content min-content;
-}
-#page-nav .initial li {
-  padding-block: 0.11em;
-  padding-inline: 0.11em;
 }
 
 :root {
