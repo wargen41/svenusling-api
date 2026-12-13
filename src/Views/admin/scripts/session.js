@@ -174,13 +174,19 @@ if (adminPage) {
         };
 
         const restoreButton = document.createElement("button");
+        const restoreIcon = document.createElement("img");
         restoreButton.type = "button";
-        restoreButton.textContent = "Återställ utkast";
         restoreButton.hidden = true;
+        restoreIcon.setAttribute("src", iconDirectory + "502700-history.svg");
+        restoreIcon.setAttribute("alt", "Återställ utkast");
+        restoreButton.appendChild(restoreIcon);
         const discardButton = document.createElement("button");
+        const discardIcon = document.createElement("img");
         discardButton.type = "button";
-        discardButton.textContent = "Radera lokalt utkast";
         discardButton.hidden = true;
+        discardIcon.setAttribute("src", iconDirectory + "502606-delete-3.svg");
+        discardIcon.setAttribute("alt", "Radera lokalt utkast");
+        discardButton.appendChild(discardIcon);
         const draftActions = document.createElement("span");
         draftActions.className = "draft-actions";
         let saveTimer;
