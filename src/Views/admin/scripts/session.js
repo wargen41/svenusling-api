@@ -193,9 +193,10 @@ if (adminPage) {
         draftActions.className = "draft-actions";
         let saveTimer;
         let dirty = false;
-        if (form.parentNode.nodeName === "FIELDSET") {
-          form.parentNode.prepend(draftActions);
-        }
+        // if (form.parentNode.nodeName === "FIELDSET") {
+        //   form.parentNode.prepend(draftActions);
+        // }
+        form.before(draftActions);
 
         const discardDraft = () => {
           try {
