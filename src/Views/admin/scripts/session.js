@@ -1,5 +1,7 @@
 "use strict";
 
+const iconDirectory = "https://svenusling.se/assets/kalai-oval-interface-icons/";
+
 const pendingDraftStorageKey = "svenusling:admin:pending-draft";
 
 const showAdminError = (text) => {
@@ -75,7 +77,7 @@ if (adminPage) {
         if (submitButton) {
           statusIcon.classList.add("save-status");
           statusIcon.setAttribute("role", "status");
-          statusIcon.setAttribute("src", "https://svenusling.se/assets/check.webp");
+          statusIcon.setAttribute("src", iconDirectory + "502556-check-circle.svg");
           statusIcon.setAttribute("style", "width: 1em;position: absolute;top: 50%;translate: -0.17em -50%; cursor: help;");
           statusIcon.setAttribute("alt", statusText);
           statusIcon.setAttribute("title", statusText);
@@ -128,7 +130,7 @@ if (adminPage) {
             status.textContent = "Utkast sparat lokalt i den här webbläsaren.";
             statusText = "Lokala ändringar inte sparade i databasen";
             if (submitButton) {
-              statusIcon.setAttribute("src", "https://svenusling.se/assets/draft.webp");
+              statusIcon.setAttribute("src", iconDirectory + "502908-warning.svg");
               statusIcon.setAttribute("alt", statusText);
               statusIcon.setAttribute("title", statusText);
             }
