@@ -39,10 +39,10 @@ Object.entries(navSections).forEach(([key, section]) => {
           behavior: "smooth",
         });
         if (
-          item.element.parent &&
-          (item.element.parent.nodeName === "SUMMARY")
+          item.element.parentNode &&
+          (item.element.parentNode.nodeName === "SUMMARY")
         ) {
-          item.element.parent.parent.open = true;
+          item.element.parentNode.parentNode.open = true;
         }
       }
       pageNav.hidePopover();
