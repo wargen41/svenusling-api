@@ -14,7 +14,6 @@
     left: anchor(left);
 
     background-color: transparent;
-    // backdrop-filter: blur(12px);
 
     border: none;
     box-shadow: none;
@@ -26,16 +25,10 @@
 
     li
     {
-        // width: 100%;
         font-size: 80%;
+        width: min-content;
 
         backdrop-filter: blur(12px);
-
-        // button
-        // {
-            // display: inline-block;
-            // width: 100%;
-        // }
     }
 
     [data-list-name=""]
@@ -46,21 +39,11 @@
         }
     }
 
-    [data-list-name="Initial"]
+    // [data-list-name="Initial"]
+    .initial
     {
         display: grid;
         grid-template-columns: min-content min-content min-content;
     }
 
 }
-
-/* #page-nav
-{
-    &:has(a:active>button[popovertarget=page-nav])
-    {
-        display: none;
-    }
-
-    a:focus { background: green; }
-    a:active { background: red; display: none; }
-} */

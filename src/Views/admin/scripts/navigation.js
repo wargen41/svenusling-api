@@ -23,13 +23,12 @@ const container = document.createElement("section");
 container.classList.add("content");
 
 Object.entries(navSections).forEach(([key, section]) => {
-  // const parent = document.createElement("section");
-  // parent.classList.add("content");
-  // parent.dataset.sectionName = key;
   const ul = document.createElement("ul");
+  let maxLabelLength = 0;
   ul.dataset.listName = key;
   container.appendChild(ul);
   section.forEach((item) => {
+    maxLabelLength = Math.max(longest, item.label.length);
     const li = document.createElement("li");
     const button = document.createElement("button");
     /* If the element is the summary of a details element, open the details */
@@ -54,5 +53,8 @@ Object.entries(navSections).forEach(([key, section]) => {
     li.appendChild(button);
     ul.appendChild(li);
   });
+  if (maxLabelLength === 1) {
+    ul.classList.add("initial");
+  }
   pageNav.appendChild(container);
 });

@@ -1584,26 +1584,17 @@ nav[popover] > .content > form > * + * {
 }
 #page-nav li {
   font-size: 80%;
+  width: min-content;
   backdrop-filter: blur(12px);
 }
 #page-nav [data-list-name=""] li {
   font-size: 100%;
 }
-#page-nav [data-list-name=Initial] {
+#page-nav .initial {
   display: grid;
   grid-template-columns: min-content min-content min-content;
 }
 
-/* #page-nav
-{
-    &:has(a:active>button[popovertarget=page-nav])
-    {
-        display: none;
-    }
-
-    a:focus { background: green; }
-    a:active { background: red; display: none; }
-} */
 :root {
   --border-width: 2px;
   --border-width-alt: 1px;
