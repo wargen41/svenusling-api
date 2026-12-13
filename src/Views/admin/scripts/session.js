@@ -196,7 +196,7 @@ if (adminPage) {
         let saveTimer;
         let dirty = false;
         //status.after(draftActions);
-        console.log(form)
+        console.log(form.parent)
         if (form.parent.nodeName === "FIELDSET") {
           form.prepend(draftActions);
         }
