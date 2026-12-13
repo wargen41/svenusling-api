@@ -236,3 +236,10 @@ body
         }
     }
 }
+
+.draft-actions
+{
+    position: absolute;
+    top: map.get(var.$fieldset, 'top-padding');
+    right: map.get(var.$fieldset, 'inline-padding');
+}

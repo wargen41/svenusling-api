@@ -926,6 +926,12 @@ body .actions > li > *[type=submit] {
   }
 }
 
+.draft-actions {
+  position: absolute;
+  top: 0.3rem;
+  right: 1rem;
+}
+
 body ul.inset {
   padding-left: unset;
 }

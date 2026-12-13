@@ -196,7 +196,7 @@ if (adminPage) {
         let dirty = false;
         //status.after(draftActions);
         if (form.parentNode.nodeName === "FIELDSET") {
-          form.prepend(draftActions);
+          form.parentNode.prepend(draftActions);
         }
 
         const discardDraft = () => {
