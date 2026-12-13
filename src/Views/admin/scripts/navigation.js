@@ -28,7 +28,7 @@ Object.entries(navSections).forEach(([key, section]) => {
   ul.dataset.listName = key;
   container.appendChild(ul);
   section.forEach((item) => {
-    maxLabelLength = Math.max(longest, item.label.length);
+    maxLabelLength = Math.max(maxLabelLength, item.label.length);
     const li = document.createElement("li");
     const button = document.createElement("button");
     /* If the element is the summary of a details element, open the details */
