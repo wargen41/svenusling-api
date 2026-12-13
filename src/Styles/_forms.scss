@@ -51,12 +51,13 @@ body
                 {
                     height: 1em;
                 }
-
-                img + img
-                {
-                    margin-right: ($inline-relative-phrasing-margin * 0.5)
-                }
             }
+
+            button + button
+            {
+                margin-right: ($inline-relative-phrasing-margin * 0.5)
+            }
+
         }
 
         > legend

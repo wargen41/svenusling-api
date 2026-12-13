@@ -105,6 +105,16 @@
         {% include "admin/footer.html.twig" %}
     {% endblock %}
 
-{% include "admin/scripts.html.twig" %}
+    {%block scripts %}
+        <script>
+        {% include "admin/scripts/navigation.js" %}
+        </script>
+        <script>
+        {% include "admin/scripts/session.js" %}
+        </script>
+        <script>
+        {% include "admin/scripts/rating.js" %}
+        </script>
+    {% endblock %}
 </body>
 </html>
