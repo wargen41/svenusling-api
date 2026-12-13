@@ -205,8 +205,7 @@ if (adminPage) {
             }
             form.reset();
             dirty = false;
-            //status.textContent = "Det lokala utkastet har raderats.";
-            status.textContent = "";
+            status.textContent = "Lokala ändringar togs bort";
             restoreButton.remove();
             discardButton.hidden = true;
           } catch (error) {
@@ -224,9 +223,7 @@ if (adminPage) {
             }
             restoreDraft(draft);
             dirty = true;
-            status.textContent = "";
-            // status.textContent =
-            //   "Utkast återställt. Fortsatta ändringar sparas lokalt.";
+            status.textContent = "Utkast återställt.";
             restoreButton.remove();
             discardButton.hidden = false;
           } catch (error) {
