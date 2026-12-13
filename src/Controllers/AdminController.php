@@ -110,6 +110,12 @@ class AdminController
         $user = $_SESSION['user'] ?? null;
         $token = $_SESSION['jwt_token'] ?? null;
 
+        // Get message from session if exists
+        $message = $_SESSION['message'] ?? null;
+        $messageType = $_SESSION['message_type'] ?? null;
+        unset($_SESSION['message']);
+        unset($_SESSION['message_type']);
+
         $params = $request->getQueryParams();
 
         $hiddenMovies = $this->callApiGet("/movies/hidden?limit=-1", $token);
@@ -123,8 +129,8 @@ class AdminController
                 'params' => $params,
                 'hidden_movies' => $hiddenMovies['data'] ?? [],
                 'latest_movies' => $latestPublished['data'] ?? [],
-                'message' => 'Inloggad som ' . $user['username'],
-                'message_type' => 'success',
+                'message' => $message,
+                'message_type' => $messageType,
                 'pageTitle' => 'Start',
             ]
         );
