@@ -786,13 +786,12 @@ body fieldset {
 }
 body fieldset > .draft-actions {
   position: absolute;
-  top: 0.3rem;
+  top: 0;
   right: 1rem;
   margin: 0;
   padding: 0;
 }
 body fieldset > .draft-actions button {
-  background: none;
   padding: 0.075em 0.3em;
   margin: 0;
   min-width: unset;

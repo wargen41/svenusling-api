@@ -37,14 +37,13 @@ body
         > .draft-actions
         {
             position: absolute;
-            top: map.get(var.$fieldset, 'top-padding');
+            top: 0;
             right: map.get(var.$fieldset, 'inline-padding');
             margin: 0;
             padding: 0;
 
             button
             {
-                background: none;
                 padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
                 margin: 0;
                 min-width: unset;
