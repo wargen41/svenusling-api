@@ -134,9 +134,9 @@ if (adminPage) {
             //   statusIcon.setAttribute("title", statusText);
             // }
 
-            warningButton.hidden = false;
-            checkButton.hidden = true;
-            discardButton.hidden = false;
+            // warningButton.hidden = false;
+            // checkButton.hidden = true;
+            // discardButton.hidden = false;
           } catch (error) {
             status.textContent =
               "Utkastlagring misslyckades. Spara ändringar innan du lämnar sidan.";
@@ -177,7 +177,7 @@ if (adminPage) {
         const checkButton = document.createElement("button");
         const checkIcon = document.createElement("img");
         checkButton.type = "button";
-        checkButton.hidden = false;
+        //checkButton.hidden = false;
         checkIcon.setAttribute("src", iconDirectory + "502556-check-circle.svg");
         checkIcon.setAttribute("alt", "Sparat i databasen");
         checkIcon.setAttribute("title", "Sparat i databasen");
@@ -185,7 +185,7 @@ if (adminPage) {
         const warningButton = document.createElement("button");
         const warningIcon = document.createElement("img");
         warningButton.type = "button";
-        warningButton.hidden = true;
+        //warningButton.hidden = true;
         warningIcon.setAttribute("src", iconDirectory + "502908-warning.svg");
         warningIcon.setAttribute("alt", "Lokala ändringar inte sparade i databasen");
         warningIcon.setAttribute("title", "Lokala ändringar inte sparade i databasen");
@@ -193,7 +193,7 @@ if (adminPage) {
         const restoreButton = document.createElement("button");
         const restoreIcon = document.createElement("img");
         restoreButton.type = "button";
-        restoreButton.hidden = true;
+        //restoreButton.hidden = true;
         restoreIcon.setAttribute("src", iconDirectory + "502700-history.svg");
         restoreIcon.setAttribute("alt", "Läs in lokalt sparade ändringar");
         restoreIcon.setAttribute("title", "Läs in lokalt sparade ändringar");
@@ -201,7 +201,7 @@ if (adminPage) {
         const discardButton = document.createElement("button");
         const discardIcon = document.createElement("img");
         discardButton.type = "button";
-        discardButton.hidden = true;
+        //discardButton.hidden = true;
         discardIcon.setAttribute("src", iconDirectory + "502606-delete-3.svg");
         discardIcon.setAttribute("alt", "Radera lokala ändringar och återställ till databasvärden");
         discardIcon.setAttribute("title", "Radera lokala ändringar och återställ till databasvärden");
@@ -210,9 +210,6 @@ if (adminPage) {
         draftActions.className = "draft-actions";
         let saveTimer;
         let dirty = false;
-        // if (form.parentNode.nodeName === "FIELDSET") {
-        //   form.parentNode.prepend(draftActions);
-        // }
         status.after(draftActions);
 
         const discardDraft = () => {
@@ -225,9 +222,9 @@ if (adminPage) {
             dirty = false;
             status.textContent = "Lokala ändringar togs bort";
             restoreButton.remove();
-            discardButton.hidden = true;
-            warningButton.hidden = true;
-            checkButton.hidden = false;
+            // discardButton.hidden = true;
+            // warningButton.hidden = true;
+            // checkButton.hidden = false;
           } catch (error) {
             status.textContent =
               "Utkastet kunde inte raderas från den här webbläsaren.";
@@ -245,9 +242,9 @@ if (adminPage) {
             dirty = true;
             status.textContent = "Utkast återställt.";
             restoreButton.remove();
-            discardButton.hidden = false;
-            warningButton.hidden = true;
-            checkButton.hidden = false;
+            // discardButton.hidden = false;
+            // warningButton.hidden = true;
+            // checkButton.hidden = false;
           } catch (error) {
             status.textContent = "Utkastet kunde inte återställas.";
             console.error("Could not restore admin form draft.", error);
@@ -259,10 +256,10 @@ if (adminPage) {
         try {
           if (localStorage.getItem(storageKey)) {
             status.textContent = "Ett lokalt utkast finns tillgängligt.";
-            restoreButton.hidden = false;
-            discardButton.hidden = false;
-            warningButton.hidden = true;
-            checkButton.hidden = true;
+            // restoreButton.hidden = false;
+            // discardButton.hidden = false;
+            // warningButton.hidden = true;
+            // checkButton.hidden = true;
           }
         } catch (error) {
           status.textContent = "Utkastlagring kunde inte användas.";
