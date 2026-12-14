@@ -127,7 +127,7 @@ if (adminPage) {
               }),
             );
             status.textContent = "Utkast sparat lokalt i den här webbläsaren.";
-            statusText = "Lokala ändringar inte sparade i databasen";
+            // statusText = "Lokala ändringar inte sparade i databasen";
             // if (submitButton) {
             //   statusIcon.setAttribute("src", iconDirectory + "502908-warning.svg");
             //   statusIcon.setAttribute("alt", statusText);
@@ -187,8 +187,8 @@ if (adminPage) {
         warningButton.type = "button";
         warningButton.hidden = true;
         warningIcon.setAttribute("src", iconDirectory + "502908-warning.svg");
-        warningIcon.setAttribute("alt", "Sparat i databasen");
-        warningIcon.setAttribute("title", "Sparat i databasen");
+        warningIcon.setAttribute("alt", "Lokala ändringar inte sparade i databasen");
+        warningIcon.setAttribute("title", "Lokala ändringar inte sparade i databasen");
         warningButton.appendChild(warningIcon);
         const restoreButton = document.createElement("button");
         const restoreIcon = document.createElement("img");
