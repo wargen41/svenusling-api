@@ -34,32 +34,43 @@ body
         border-radius: (0.4 * $BP);
         border-width: $fieldset-border-width;
 
-        > .draft-actions
+        > .draft-bar
         {
-            position: absolute;
-            top: 0;
-            right: map.get(var.$fieldset, 'inline-padding');
-            margin: 0;
-            padding: 0;
+            display: flex;
 
-            button
+            .draft-status
             {
-                padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
-                margin: 0;
-                min-width: unset;
-                height: auto;
+                // Statustexten
+            }
 
-                img
+            .draft-actions
+            {
+                // position: absolute;
+                // top: 0;
+                // right: map.get(var.$fieldset, 'inline-padding');
+                // margin: 0;
+                // padding: 0;
+
+                button
                 {
-                    height: 1em;
+                    padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
+                    margin: 0;
+                    min-width: unset;
+                    height: auto;
+                    background: none;
+
+                    img
+                    {
+                        height: 1em;
+                    }
                 }
-            }
 
-            button + button
-            {
-                margin-right: ($inline-relative-phrasing-margin * 0.5)
-            }
+                button + button
+                {
+                    margin-right: ($inline-relative-phrasing-margin * 0.5)
+                }
 
+            }
         }
 
         > legend
