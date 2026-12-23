@@ -800,7 +800,7 @@ body fieldset .draft-bar .draft-actions {
   gap: 0.3em;
 }
 body fieldset .draft-bar .draft-actions button {
-  padding: 0.075em 0.3em;
+  padding: 0;
   min-width: unset;
   height: auto;
   background: none;

@@ -55,15 +55,11 @@ body
             {
                 display: flex;
                 gap: .3em;
-                // position: absolute;
-                // top: 0;
-                // right: map.get(var.$fieldset, 'inline-padding');
-                // margin: 0;
-                // padding: 0;
 
                 button
                 {
-                    padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
+                    // padding: ($inline-relative-phrasing-padding * 0.5) ($block-relative-phrasing-padding * 0.5);
+                    padding: 0;
                     min-width: unset;
                     height: auto;
                     background: none;
