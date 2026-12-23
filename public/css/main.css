@@ -784,20 +784,20 @@ body fieldset {
   border-radius: 0.4rem;
   border-width: var(--border-width);
 }
-body fieldset > .draft-bar {
+body fieldset .draft-bar {
   display: flex;
 }
-body fieldset > .draft-bar .draft-actions button {
+body fieldset .draft-bar .draft-actions button {
   padding: 0.075em 0.3em;
   margin: 0;
   min-width: unset;
   height: auto;
   background: none;
 }
-body fieldset > .draft-bar .draft-actions button img {
+body fieldset .draft-bar .draft-actions button img {
   height: 1em;
 }
-body fieldset > .draft-bar .draft-actions button + button {
+body fieldset .draft-bar .draft-actions button + button {
   margin-right: 0.25em;
 }
 body fieldset > legend {
