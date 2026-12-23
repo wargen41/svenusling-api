@@ -791,7 +791,8 @@ body fieldset .draft-bar {
   gap: 0.6em;
   font-size: 80%;
   font-style: italic;
-  margin-top: -0.21rem;
+  height: 1em;
+  margin-top: -0.27rem;
 }
 body fieldset .draft-bar .draft-actions {
   display: flex;
@@ -802,7 +803,7 @@ body fieldset .draft-bar .draft-actions button {
   min-width: unset;
   height: auto;
   background: none;
-  border-width: 1px;
+  border: none;
 }
 body fieldset .draft-bar .draft-actions button img {
   height: 1em;
