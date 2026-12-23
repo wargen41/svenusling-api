@@ -118,6 +118,9 @@ if (adminPage) {
               }),
             );
             status.textContent = "Utkast sparat lokalt i den här webbläsaren.";
+            checkButton.hidden = true;
+            discardButton.hidden = false;
+            warningButton.hidden = false;
           } catch (error) {
             status.textContent =
               "Utkastlagring misslyckades. Spara ändringar innan du lämnar sidan.";
