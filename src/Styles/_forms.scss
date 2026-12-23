@@ -40,9 +40,10 @@ body
             justify-content: flex-end;
             align-items: flex-start;
             align-content: flex-start;
-            gap: 1em;
+            gap: .6em;
             font-size: 80%;
             font-style: italic;
+            margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 0.7);
 
             .draft-status
             {

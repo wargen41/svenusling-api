@@ -789,9 +789,10 @@ body fieldset .draft-bar {
   justify-content: flex-end;
   align-items: flex-start;
   align-content: flex-start;
-  gap: 1em;
+  gap: 0.6em;
   font-size: 80%;
   font-style: italic;
+  margin-top: -0.21rem;
 }
 body fieldset .draft-bar .draft-actions button {
   padding: 0.075em 0.3em;
