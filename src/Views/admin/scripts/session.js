@@ -227,7 +227,12 @@ if (adminPage) {
 
         discardButton.addEventListener("click", discardDraft);
 
-        draftActions.append(restoreButton, discardButton, checkButton, warningButton);
+        draftActions.append(restoreButton, discardButton, warningButton, checkButton);
+
+        restoreButton.hidden = true;
+        discardButton.hidden = true;
+        warningButton.hidden = true;
+        checkButton.hidden = false;
 
         try {
           if (localStorage.getItem(storageKey)) {
