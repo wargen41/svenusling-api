@@ -802,6 +802,7 @@ body fieldset .draft-bar .draft-actions button {
   min-width: unset;
   height: auto;
   background: none;
+  border-width: 1px;
 }
 body fieldset .draft-bar .draft-actions button img {
   height: 1em;

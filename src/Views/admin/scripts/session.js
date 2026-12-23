@@ -70,7 +70,7 @@ if (adminPage) {
         const status = document.createElement("p");
         status.className = "draft-status";
         status.setAttribute("role", "status");
-        status.textContent = "Utkastlagring startad";
+        status.textContent = "Utkastlagring aktiv";
         draftBar.append(status);
         form.prepend(draftBar);
 
@@ -198,7 +198,7 @@ if (adminPage) {
             form.reset();
             dirty = false;
             status.textContent = "Lokala ändringar togs bort";
-            restoreButton.remove();
+            restoreButton.hidden = true;
           } catch (error) {
             status.textContent =
               "Utkastet kunde inte raderas från den här webbläsaren.";
@@ -215,14 +215,16 @@ if (adminPage) {
             restoreDraft(draft);
             dirty = true;
             status.textContent = "Utkast återställt.";
-            restoreButton.remove();
+            restoreButton.hidden = true;
           } catch (error) {
             status.textContent = "Utkastet kunde inte återställas.";
             console.error("Could not restore admin form draft.", error);
           }
         });
+
         discardButton.addEventListener("click", discardDraft);
-        draftActions.append(restoreButton, discardButton);
+
+        draftActions.append(checkButton, warningButton, restoreButton, discardButton);
 
         try {
           if (localStorage.getItem(storageKey)) {
