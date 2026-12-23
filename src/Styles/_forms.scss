@@ -38,12 +38,13 @@ body
         {
             display: flex;
             justify-content: flex-end;
-            align-items: flex-start;
+            align-items: center;
             gap: .6em;
             font-size: 80%;
             font-style: italic;
+            color: black;
             height: 1em;
-            margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 0.9);
+            margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.2);
 
             .draft-status
             {

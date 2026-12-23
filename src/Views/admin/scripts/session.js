@@ -199,6 +199,8 @@ if (adminPage) {
             dirty = false;
             status.textContent = "Lokala ändringar togs bort";
             restoreButton.hidden = true;
+            discardButton.hidden = true;
+            checkButton.hidden = false;
           } catch (error) {
             status.textContent =
               "Utkastet kunde inte raderas från den här webbläsaren.";
@@ -216,6 +218,7 @@ if (adminPage) {
             dirty = true;
             status.textContent = "Utkast återställt.";
             restoreButton.hidden = true;
+            warningButton.hidden = false;
           } catch (error) {
             status.textContent = "Utkastet kunde inte återställas.";
             console.error("Could not restore admin form draft.", error);
@@ -224,7 +227,7 @@ if (adminPage) {
 
         discardButton.addEventListener("click", discardDraft);
 
-        draftActions.append(checkButton, warningButton, restoreButton, discardButton);
+        draftActions.append(restoreButton, discardButton, checkButton, warningButton);
 
         try {
           if (localStorage.getItem(storageKey)) {
