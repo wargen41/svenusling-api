@@ -937,7 +937,7 @@ body .draft-bar {
   margin-top: -0.36rem;
 }
 body .draft-bar button {
-  padding: 0;
+  padding: 0.2rem;
   min-width: unset;
   height: auto;
   background: none;
