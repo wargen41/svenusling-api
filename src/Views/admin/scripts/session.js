@@ -203,6 +203,7 @@ if (adminPage) {
             status.textContent = "Lokala ändringar togs bort";
             restoreButton.hidden = true;
             discardButton.hidden = true;
+            warningButton.hidden = true;
             checkButton.hidden = false;
           } catch (error) {
             status.textContent =
