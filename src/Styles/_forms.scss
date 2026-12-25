@@ -246,7 +246,7 @@ body
         font-style: italic;
         color: black;
         height: 1em;
-        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.3);
+        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.4);
 
         button
         {
@@ -281,6 +281,11 @@ body
         {
             display: flex;
             gap: .3em;
+
+            &:has(> *):not(:has(> :not([hidden="true"]))) {
+              display: none;
+            }
+
         }
 
     }

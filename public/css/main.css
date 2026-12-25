@@ -934,7 +934,7 @@ body .draft-bar {
   font-style: italic;
   color: black;
   height: 1em;
-  margin-top: -0.39rem;
+  margin-top: -0.42rem;
 }
 body .draft-bar button {
   padding: 0.2rem;
@@ -958,6 +958,9 @@ body .draft-bar .draft-status button {
 body .draft-bar .draft-actions {
   display: flex;
   gap: 0.3em;
+}
+body .draft-bar .draft-actions:has(> *):not(:has(> :not([hidden=true]))) {
+  display: none;
 }
 
 body ul.inset {
