@@ -241,6 +241,10 @@ if (adminPage) {
         try {
           if (localStorage.getItem(storageKey)) {
             status.textContent = "Ett lokalt utkast finns tillgängligt.";
+            restoreButton.hidden = false;
+            discardButton.hidden = true;
+            warningButton.hidden = true;
+            checkButton.hidden = false;
           }
         } catch (error) {
           status.textContent = "Utkastlagring kunde inte användas.";
