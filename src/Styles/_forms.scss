@@ -246,7 +246,7 @@ body
         font-style: italic;
         color: black;
         height: 1em;
-        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.2);
+        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.3);
 
         button
         {
@@ -254,6 +254,7 @@ body
             // padding: 0;
             padding: 0.2rem;
             border-width: 1px;
+            border-radius: 0.1em;
             min-width: unset;
             height: auto;
             background: none;
