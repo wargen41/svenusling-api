@@ -936,19 +936,22 @@ body .draft-bar {
   height: 1em;
   margin-top: -0.36rem;
 }
-body .draft-bar .draft-actions {
-  display: flex;
-  gap: 0.3em;
-}
-body .draft-bar .draft-actions button {
+body .draft-bar button {
   padding: 0;
   min-width: unset;
   height: auto;
   background: none;
+}
+body .draft-bar button img {
+  height: 1em;
+}
+body .draft-bar .draft-status button {
+  cursor: help;
   border: none;
 }
-body .draft-bar .draft-actions button img {
-  height: 1em;
+body .draft-bar .draft-actions {
+  display: flex;
+  gap: 0.3em;
 }
 
 body ul.inset {
