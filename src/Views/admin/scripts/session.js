@@ -68,10 +68,10 @@ if (adminPage) {
         const draftBar = document.createElement("div");
         draftBar.className = "draft-bar";
         const status = document.createElement("p");
-        status.className = "draft-status";
+        status.className = "draft-status-text";
         status.setAttribute("role", "status");
         status.textContent = "Utkastlagring aktiv";
-        draftBar.append(status);
+        draftStatus.append(status);
         form.prepend(draftBar);
 
         const controls = () =>
@@ -186,11 +186,14 @@ if (adminPage) {
         discardIcon.setAttribute("alt", "Radera lokala ändringar och återställ till databasvärden");
         discardIcon.setAttribute("title", "Radera lokala ändringar och återställ till databasvärden");
         discardButton.appendChild(discardIcon);
-        const draftActions = document.createElement("span");
+        const draftStatus = document.createElement("div");
+        draftStatus.className = "draft-status";
+        const draftActions = document.createElement("div");
         draftActions.className = "draft-actions";
         let saveTimer;
         let dirty = false;
-        status.after(draftActions);
+        draftBar.append(draftStatus);
+        draftBar.append(draftActions);
 
         const discardDraft = () => {
           try {
@@ -231,7 +234,8 @@ if (adminPage) {
 
         discardButton.addEventListener("click", discardDraft);
 
-        draftActions.append(restoreButton, discardButton, warningButton, checkButton);
+        draftStatus.append(warningButton, checkButton);
+        draftActions.append(restoreButton, discardButton);
 
         restoreButton.hidden = true;
         discardButton.hidden = true;
@@ -330,12 +334,14 @@ if (adminPage) {
         document.querySelectorAll("form[data-autosave-key]").forEach((form) => {
           const draftBar = document.createElement("div");
           draftBar.className = "draft-bar";
+          const draftStatus = document.createElement("div");
+          draftStatus.className = "draft-status";
           const status = document.createElement("p");
-          status.className = "draft-status";
+          status.className = "draft-status-text";
           status.setAttribute("role", "alert");
           status.textContent =
             "Utkastlagring kunde inte starta. Spara ändringar innan du lämnar sidan.";
-          draftBar.append(status);
+          draftStatus.append(status);
           form.prepend(draftBar);
         });
       }
