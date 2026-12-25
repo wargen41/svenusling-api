@@ -264,6 +264,9 @@ body
 
         .draft-status
         {
+            display: flex;
+            gap: .3em;
+
             button
             {
                 cursor: help;

@@ -945,6 +945,10 @@ body .draft-bar button {
 body .draft-bar button img {
   height: 1em;
 }
+body .draft-bar .draft-status {
+  display: flex;
+  gap: 0.3em;
+}
 body .draft-bar .draft-status button {
   cursor: help;
   border: none;
