@@ -927,7 +927,7 @@ body .actions > li > *[type=submit] {
 }
 body .draft-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 0.6em;
   font-size: 80%;
@@ -949,6 +949,7 @@ body .draft-bar button img {
 }
 body .draft-bar .draft-status {
   display: flex;
+  flex-direction: row-reverse;
   gap: 0.3em;
 }
 body .draft-bar .draft-status button {
