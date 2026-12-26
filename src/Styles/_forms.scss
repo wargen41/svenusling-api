@@ -245,8 +245,7 @@ body
         font-size: 80%;
         font-style: italic;
         color: black;
-        height: 1em;
-        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.4);
+        margin-top: 0 - (map.get(var.$fieldset, 'top-padding') * 1.5);
 
         button
         {
@@ -269,6 +268,7 @@ body
         {
             display: flex;
             flex-direction: row-reverse;
+            flex-wrap: wrap;
             gap: .3em;
 
             button

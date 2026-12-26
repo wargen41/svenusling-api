@@ -933,8 +933,7 @@ body .draft-bar {
   font-size: 80%;
   font-style: italic;
   color: black;
-  height: 1em;
-  margin-top: -0.42rem;
+  margin-top: -0.45rem;
 }
 body .draft-bar button {
   padding: 0.2rem;
@@ -950,6 +949,7 @@ body .draft-bar button img {
 body .draft-bar .draft-status {
   display: flex;
   flex-direction: row-reverse;
+  flex-wrap: wrap;
   gap: 0.3em;
 }
 body .draft-bar .draft-status button {
