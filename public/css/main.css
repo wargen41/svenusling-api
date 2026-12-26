@@ -959,7 +959,7 @@ body .draft-bar .draft-actions {
   display: flex;
   gap: 0.3em;
 }
-body .draft-bar .draft-actions:has(> *):not(:has(> :not([hidden=true]))) {
+body .draft-bar .draft-actions:has(> *):not(:has(> :not([hidden]))) {
   display: none;
 }
 

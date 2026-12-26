@@ -282,7 +282,7 @@ body
             display: flex;
             gap: .3em;
 
-            &:has(> *):not(:has(> :not([hidden="true"]))) {
+            &:has(> *):not(:has(> :not([hidden]))) {
               display: none;
             }
 
