@@ -240,7 +240,7 @@ body
     {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-start;
         gap: .6em;
         font-size: 80%;
         font-style: italic;
@@ -270,18 +270,21 @@ body
             flex-direction: row-reverse;
             flex-wrap: wrap-reverse;
             justify-content: flex-end;
-            gap: .3em;
+            align-items: flex-start;
+            align-content: flex-start;
 
             button
             {
                 cursor: help;
                 border: none;
+                margin-inline-end: .3em;
             }
         }
 
         .draft-actions
         {
             display: flex;
+            align-items: flex-start;
             gap: .3em;
 
             &:has(> *):not(:has(> :not([hidden]))) {
