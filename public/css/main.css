@@ -949,7 +949,8 @@ body .draft-bar button img {
 body .draft-bar .draft-status {
   display: flex;
   flex-direction: row-reverse;
-  flex-wrap: wrap;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
   gap: 0.3em;
 }
 body .draft-bar .draft-status button {
