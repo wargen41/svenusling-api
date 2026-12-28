@@ -287,10 +287,13 @@ body
             align-items: flex-start;
             gap: .3em;
 
-            text-align: end;
+            p
+            {
+                text-align: end;
+            }
 
             &:has(> *):not(:has(> :not([hidden]))) {
-              display: none;
+                display: none;
             }
 
         }
