@@ -121,13 +121,13 @@ if (adminPage) {
                 fields,
               }),
             );
-            status.textContent = "Utkast sparat lokalt i den här webbläsaren.";
+            status.textContent = "Utkast sparat lokalt i den här webbläsaren";
             checkButton.hidden = true;
             discardButton.hidden = false;
             warningButton.hidden = false;
           } catch (error) {
             status.textContent =
-              "Utkastlagring misslyckades. Spara ändringar innan du lämnar sidan.";
+              "Utkastlagring misslyckades! Spara ändringar innan du lämnar sidan";
             console.error("Could not save admin form draft.", error);
           }
         };
@@ -210,7 +210,7 @@ if (adminPage) {
             checkButton.hidden = false;
           } catch (error) {
             status.textContent =
-              "Utkastet kunde inte raderas från den här webbläsaren.";
+              "Utkastet kunde inte raderas från den här webbläsaren";
             console.error("Could not discard admin form draft.", error);
           }
         };
@@ -223,11 +223,11 @@ if (adminPage) {
             }
             restoreDraft(draft);
             dirty = true;
-            status.textContent = "Utkast återställt.";
+            status.textContent = "Utkast återställt";
             restoreButton.hidden = true;
             warningButton.hidden = false;
           } catch (error) {
-            status.textContent = "Utkastet kunde inte återställas.";
+            status.textContent = "Utkastet kunde inte återställas";
             console.error("Could not restore admin form draft.", error);
           }
         });
@@ -340,7 +340,7 @@ if (adminPage) {
           status.className = "draft-status-text";
           status.setAttribute("role", "alert");
           status.textContent =
-            "Utkastlagring kunde inte starta. Spara ändringar innan du lämnar sidan.";
+            "Utkastlagring kunde inte starta! Spara ändringar innan du lämnar sidan";
           draftActions.append(status);
           form.prepend(draftBar);
         });
