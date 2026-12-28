@@ -121,7 +121,7 @@ if (adminPage) {
                 fields,
               }),
             );
-            status.textContent = "Utkast sparat lokalt i den här webbläsaren";
+            status.textContent = "Lokalt utkast sparat";
             checkButton.hidden = true;
             discardButton.hidden = false;
             warningButton.hidden = false;
