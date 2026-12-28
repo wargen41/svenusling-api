@@ -341,7 +341,7 @@ if (adminPage) {
           status.setAttribute("role", "alert");
           status.textContent =
             "Utkastlagring kunde inte starta. Spara ändringar innan du lämnar sidan.";
-          draftStatus.append(status);
+          draftActions.append(status);
           form.prepend(draftBar);
         });
       }

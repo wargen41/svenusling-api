@@ -963,6 +963,7 @@ body .draft-bar .draft-actions {
   display: flex;
   align-items: flex-start;
   gap: 0.3em;
+  text-align: end;
 }
 body .draft-bar .draft-actions:has(> *):not(:has(> :not([hidden]))) {
   display: none;

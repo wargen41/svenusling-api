@@ -287,6 +287,8 @@ body
             align-items: flex-start;
             gap: .3em;
 
+            text-align: end;
+
             &:has(> *):not(:has(> :not([hidden]))) {
               display: none;
             }
