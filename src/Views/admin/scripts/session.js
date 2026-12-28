@@ -73,7 +73,7 @@ if (adminPage) {
         status.className = "draft-status-text";
         status.setAttribute("role", "status");
         status.textContent = "Utkastlagring aktiv";
-        draftStatus.append(status);
+        draftActions.append(status);
         form.prepend(draftBar);
 
         const controls = () =>
