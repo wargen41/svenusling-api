@@ -69,6 +69,8 @@ if (adminPage) {
         draftBar.className = "draft-bar";
         const draftStatus = document.createElement("div");
         draftStatus.className = "draft-status";
+        const draftActions = document.createElement("div");
+        draftActions.className = "draft-actions";
         const status = document.createElement("p");
         status.className = "draft-status-text";
         status.setAttribute("role", "status");
@@ -188,8 +190,6 @@ if (adminPage) {
         discardIcon.setAttribute("alt", "Radera lokala ändringar och återställ till databasvärden");
         discardIcon.setAttribute("title", "Radera lokala ändringar och återställ till databasvärden");
         discardButton.appendChild(discardIcon);
-        const draftActions = document.createElement("div");
-        draftActions.className = "draft-actions";
         let saveTimer;
         let dirty = false;
         draftBar.append(draftStatus);
