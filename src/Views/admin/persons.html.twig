@@ -32,6 +32,7 @@
             {# {% set pop_id = "edit-form-" ~ item.id %}
             <button class="vip {{ item.category }}" popovertarget="{{ pop_id }}">{{ item.name }}</button> #}
             <a class="button vip {{ item.category }}" href="{{ '/admin/persons/' ~ item.id }}" {% if loop.first or item.sorting_initial != previous %} data-nav-point-label="{{ item.sorting_initial }}" data-nav-point-section="Initialer"{% endif %}>{{ item.name }}</a>
+            {% set previous = item.sorting_initial %}
             {% endfor %}
             </div>
         </div>
