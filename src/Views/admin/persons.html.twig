@@ -27,10 +27,11 @@
             {% if persons|length > 0 %}<div class="counter">{{ persons|length }}</div>{% endif %}
 
             <div class="items">
+            {% set previous = null %}
             {% for item in persons %}
             {# {% set pop_id = "edit-form-" ~ item.id %}
             <button class="vip {{ item.category }}" popovertarget="{{ pop_id }}">{{ item.name }}</button> #}
-            <a class="button vip {{ item.category }}" href="{{ '/admin/persons/' ~ item.id }}">{{ item.name }}</a>
+            <a class="button vip {{ item.category }}" href="{{ '/admin/persons/' ~ item.id }}" {% if loop.first or item.sorting_initial != previous %} data-nav-point-label="{{ item.sorting_initial }}" data-nav-point-section="Initialer"{% endif %}>{{ item.name }}</a>
             {% endfor %}
             </div>
         </div>

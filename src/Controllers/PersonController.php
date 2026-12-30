@@ -47,10 +47,16 @@ class PersonController
 
             $whereClause = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
 
-            $columns = 'id, category, name, birth_date, death_date, poster_image_id';
-            if($details === 'minimal'){
-                $columns = 'id, category, name';
+            $cols = ['id', 'category', 'name']; // Minimal
+            if($details !== 'minimal'){
+                array_push($cols, 'birth_date', 'death_date', 'poster_image_id', 'upper(substr(name, 1, 1)) AS sorting_initial');
             }
+            $columns = implode(', ', $cols);
+
+            // $columns = 'id, category, name, birth_date, death_date, poster_image_id';
+            // if($details === 'minimal'){
+            //     $columns = 'id, category, name';
+            // }
 
             $sql = "
                 SELECT $columns
