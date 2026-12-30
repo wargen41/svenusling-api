@@ -30,3 +30,10 @@ $export-to-css: (cfg.$export-to-css, typ.$export-to-css, var.$export-to-css);
         }
     }
 }
+
+// Temporary development classes
+.feedback
+{
+    font-style: italic;
+    font-size: 85%;
+}

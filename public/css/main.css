@@ -1654,4 +1654,9 @@ nav[popover] > .content > form > * + * {
   --widget-calc-total-width: 4rem;
 }
 
+.feedback {
+  font-style: italic;
+  font-size: 85%;
+}
+
 /*# sourceMappingURL=main.css.map */
