@@ -205,6 +205,7 @@ nav[popover]
         margin-inline: $inline-margin;
         padding-inline: $inline-padding;
 
+        height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
         max-height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
         box-sizing: border-box;
         overflow: auto;
@@ -226,7 +227,7 @@ nav[popover]
         }
 
         @media (width > $mobile) {
-            height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
+            height: auto;
         }
     }
 }

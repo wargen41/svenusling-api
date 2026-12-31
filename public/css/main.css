@@ -1330,6 +1330,7 @@ nav[popover] > .content {
   padding-block: 0.55rem;
   margin-inline: 0.55rem;
   padding-inline: 0.55rem;
+  height: calc(100vh - 9.9rem - var(--border-width) * 2);
   max-height: calc(100vh - 9.9rem - var(--border-width) * 2);
   box-sizing: border-box;
   overflow: auto;
@@ -1350,7 +1351,7 @@ nav[popover] > .content > form > * + * {
 @media (width > 32rem) {
   dialog[popover] > .content,
   nav[popover] > .content {
-    height: calc(100vh - 9.9rem - var(--border-width) * 2);
+    height: auto;
   }
 }
 
