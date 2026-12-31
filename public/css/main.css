@@ -1317,6 +1317,7 @@ dialog[popover] > footer,
 nav[popover] > footer {
   margin-inline: 0.55rem;
   padding-inline: 0.55rem;
+  padding-top: 0.55rem;
   padding-bottom: 1.1rem;
   max-height: 3.5rem;
 }
@@ -1330,8 +1331,8 @@ nav[popover] > .content {
   padding-block: 0.55rem;
   margin-inline: 0.55rem;
   padding-inline: 0.55rem;
-  height: calc(100vh - 9.9rem - var(--border-width) * 2);
-  max-height: calc(100vh - 9.9rem - var(--border-width) * 2);
+  height: calc(100vh - 10.45rem - var(--border-width) * 2);
+  max-height: calc(100vh - 10.45rem - var(--border-width) * 2);
   box-sizing: border-box;
   overflow: auto;
   flex: auto;

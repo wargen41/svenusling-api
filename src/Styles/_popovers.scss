@@ -26,7 +26,7 @@ $header-base-height: map.get(var.$popover, 'header-base-height');
 $header-padding-bottom: map.get(var.$popover, 'header-padding-bottom');
 $footer-max-height: map.get(var.$popover, 'footer-max-height');
 
-$content-max-height-subtraction: $header-base-height + $header-padding-bottom + $footer-max-height + ($block-padding * 2) + ($block-margin * 2) + ($inset * 2); // utan border pga ej matchande enhet
+$content-max-height-subtraction: $header-base-height + $header-padding-bottom + $footer-max-height + ($block-padding * 3) + ($block-margin * 2) + ($inset * 2); // utan border pga ej matchande enhet
 
 // Detta är en salig blandning av variabler som gäller endast menyn samt både meny och popover
 // Behöver reda ut det så småningom, men just nu vill jag bara få rätt på utseendet för tillfället
@@ -189,6 +189,7 @@ nav[popover]
         margin-inline: $inline-margin;
         padding-inline: $inline-padding;
         //min-height: $border-radius;
+        padding-top: $block-padding;
         padding-bottom: $border-radius;
         max-height: $footer-max-height;
 
