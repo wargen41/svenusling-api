@@ -12,6 +12,7 @@ $BMn: map.get(var.$negative-margin, 'base'); // Negative Base Margin
 
 // Popover variables
 $mobile-margin: map.get(var.$popover, 'mobile-margin');
+$inset: $mobile-margin;
 $border-radius: map.get(var.$popover, 'border-radius');
 $border-width: map.get(var.$popover, 'border-width');
 $border-style: map.get(var.$popover, 'border-style');
@@ -21,7 +22,11 @@ $block-padding: map.get(var.$popover, 'content-block-padding');
 $inline-margin: map.get(var.$popover, 'content-inline-margin');
 $inline-padding: map.get(var.$popover, 'content-inline-padding');
 $nav-button-width: map.get(var.$popover, 'nav-button-width');
+$header-base-height: map.get(var.$popover, 'header-base-height');
 $header-padding-bottom: map.get(var.$popover, 'header-padding-bottom');
+$footer-max-height: map.get(var.$popover, 'footer-max-height');
+
+$content-max-height-subtraction: $header-base-height + $header-padding-bottom + $footer-max-height + ($block-padding * 2) + ($block-margin * 2) + ($inset * 2); // utan border pga ej matchande enhet
 
 // Detta är en salig blandning av variabler som gäller endast menyn samt både meny och popover
 // Behöver reda ut det så småningom, men just nu vill jag bara få rätt på utseendet för tillfället
@@ -122,7 +127,7 @@ nav[popover]
     min-width: unset;
     width: auto;
     height: auto;
-    inset: $mobile-margin;
+    inset: $inset;
     padding: 0;
 
     box-shadow: 2px 2px 4px #101010;
@@ -145,7 +150,7 @@ nav[popover]
     > header
     {
         min-height: $border-radius;
-        padding-bottom: $header-padding-bottom; // Why you no working?
+        padding-bottom: $header-padding-bottom;
 
         > nav
         {
@@ -185,6 +190,7 @@ nav[popover]
         padding-inline: $inline-padding;
         //min-height: $border-radius;
         padding-bottom: $border-radius;
+        max-height: $footer-max-height;
 
         p
         {
@@ -199,9 +205,14 @@ nav[popover]
         margin-inline: $inline-margin;
         padding-inline: $inline-padding;
 
-        max-height: calc(100vh - 11rem);
+        max-height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
+        box-sizing: border-box;
         overflow: auto;
         flex: auto;
+
+        @media (width > $mobile) {
+            height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
+        }
 
         > form
         {

@@ -1318,6 +1318,7 @@ nav[popover] > footer {
   margin-inline: 0.55rem;
   padding-inline: 0.55rem;
   padding-bottom: 1.1rem;
+  max-height: 3.5rem;
 }
 dialog[popover] > footer p,
 nav[popover] > footer p {
@@ -1329,9 +1330,16 @@ nav[popover] > .content {
   padding-block: 0.55rem;
   margin-inline: 0.55rem;
   padding-inline: 0.55rem;
-  max-height: calc(100vh - 11rem);
+  max-height: calc(100vh - 9.9rem - var(--border-width) * 2);
+  box-sizing: border-box;
   overflow: auto;
   flex: auto;
+}
+@media (width > 32rem) {
+  dialog[popover] > .content,
+  nav[popover] > .content {
+    height: calc(100vh - 9.9rem - var(--border-width) * 2);
+  }
 }
 dialog[popover] > .content > form,
 nav[popover] > .content > form {
