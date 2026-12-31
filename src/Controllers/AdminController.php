@@ -118,8 +118,8 @@ class AdminController
 
         $params = $request->getQueryParams();
 
-        $hiddenMovies = $this->callApiGet("/movies/hidden?limit=-1", $token);
-        $latestPublished = $this->callApiGet("/movies/latest", $token);
+        $hiddenMovies = $this->callApiGet("/movies/hidden?details=userreviews&limit=-1", $token);
+        $latestPublished = $this->callApiGet("/movies/latest?details=userreviews", $token);
 
         return Twig::fromRequest($request)->render(
             $response,
