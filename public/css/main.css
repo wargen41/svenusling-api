@@ -1335,12 +1335,6 @@ nav[popover] > .content {
   overflow: auto;
   flex: auto;
 }
-@media (width > 32rem) {
-  dialog[popover] > .content,
-  nav[popover] > .content {
-    height: calc(100vh - 9.9rem - var(--border-width) * 2);
-  }
-}
 dialog[popover] > .content > form,
 nav[popover] > .content > form {
   display: flex;
@@ -1352,6 +1346,12 @@ nav[popover] > .content > form > *:not(button) {
 dialog[popover] > .content > form > * + *,
 nav[popover] > .content > form > * + * {
   margin-left: 0.55rem;
+}
+@media (width > 32rem) {
+  dialog[popover] > .content,
+  nav[popover] > .content {
+    height: calc(100vh - 9.9rem - var(--border-width) * 2);
+  }
 }
 
 /* .pseudo-modalOLD[popover],

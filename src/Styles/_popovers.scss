@@ -210,10 +210,6 @@ nav[popover]
         overflow: auto;
         flex: auto;
 
-        @media (width > $mobile) {
-            height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
-        }
-
         > form
         {
             display: flex;
@@ -227,6 +223,10 @@ nav[popover]
             {
                 margin-left: $inline-margin;
             }
+        }
+
+        @media (width > $mobile) {
+            height: calc(100vh - $content-max-height-subtraction - ($border-width * 2));
         }
     }
 }
