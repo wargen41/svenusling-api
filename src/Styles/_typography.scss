@@ -1,4 +1,7 @@
 @use "sass:map";
+@use 'vars' as var;
+
+$mobile: map.get(var.$breakpoints, 'mobile');
 
 // https://modernfontstacks.com
 $font-stack: (
@@ -90,6 +93,10 @@ hgroup *
 h1
 {
     font-size: map.get($size, 'h1');
+
+    @media (width <= $mobile){
+        font-size: map.get($size, 'h1') * 0.6;
+    }
 }
 
 body > footer

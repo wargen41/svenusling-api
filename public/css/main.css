@@ -695,6 +695,11 @@ hgroup * {
 h1 {
   font-size: 200%;
 }
+@media (width <= 32rem) {
+  h1 {
+    font-size: 120%;
+  }
+}
 
 body > footer {
   font-family: var(--font-stack-slab-serif);
@@ -826,6 +831,7 @@ body .button {
   border-radius: 10em;
   border-width: var(--border-width);
   border-style: var(--border-style);
+  text-decoration: none;
   height: 2.3rem;
   min-width: 2.3rem;
   max-width: 100%;
