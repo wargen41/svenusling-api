@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:math";
 @use 'vars' as var;
 
 $block-padding: map.get(var.$padding, 'block-default');
@@ -29,6 +30,13 @@ $BM: map.get(var.$margin, 'base'); // Base Margin
 $BPr: map.get(var.$padding, 'relative'); // Relative Base Padding
 $BMr: map.get(var.$margin, 'relative'); // Relative Base Margin
 $MMn: -$main-padding; // Negative Main Margin
+$H1-padding: abs($MMn) + $icon-margin + $icon-size + $icon-gap;
+
+// Widget variables
+$WPT: map.get(var.$widget, 'padding-top');
+$WPB: map.get(var.$widget, 'padding-bottom');
+$WPO: map.get(var.$widget, 'padding-outer');
+$WPI: map.get(var.$widget, 'padding-inner');
 
 html
 {
@@ -118,11 +126,16 @@ main
     article > h1,
     article > hgroup:first-of-type
     {
-        text-align: center;
         position: sticky;
         z-index: 41;
         top: 0;
-        padding: (0.5 * $BP) (4 * $BP) 0;
+        height: (2 * $WPT) + map.get(var.$sticky, 'icon-size');
+        box-sizing: border-box;
+        text-align: center;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        padding: (0.5 * $BP) $H1-padding 0;
         margin-left: $MMn;
         margin-right: $MMn;
         margin-bottom: (1 * $BMr);

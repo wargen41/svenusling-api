@@ -1056,11 +1056,16 @@ main > * + * {
 main > h1,
 main article > h1,
 main article > hgroup:first-of-type {
-  text-align: center;
   position: sticky;
   z-index: 41;
   top: 0;
-  padding: 0.5rem 4rem 0;
+  height: 3.3rem;
+  box-sizing: border-box;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0.5rem 6.2rem 0;
   margin-left: -1.2rem;
   margin-right: -1.2rem;
   margin-bottom: 1em;
