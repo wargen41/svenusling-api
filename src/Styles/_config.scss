@@ -81,6 +81,10 @@ $popover: (
 $dialog: (
 );
 
+$backdrop: (
+    "blur": blur(12px),
+);
+
 $menu: (
     // items
     "item-height": 2.6rem,

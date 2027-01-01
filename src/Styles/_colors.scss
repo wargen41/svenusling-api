@@ -4,6 +4,8 @@
 @use 'sass:math';
 @use 'sass:color';
 
+@use 'vars' as var;
+
 // Definiera namn och värden för grundfärger att generera palett från
 // (detta blir ton 50 i paletten, men behöver inte nödvändigtvis ha ljushet 50)
 $base-colors: (
@@ -412,7 +414,9 @@ main
     article > h1,
     article > hgroup:first-of-type
     {
-        background-color: var(--color-surface-default);
+        // background-color: var(--color-surface-default);
+        background: transparent;
+        backdrop-filter: map.get(var.$backdrop, 'blur');
     }
 }
 

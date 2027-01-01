@@ -30,7 +30,7 @@
         padding-block: 0.11em;
         padding-inline: 0.11em;
 
-        backdrop-filter: blur(12px);
+        backdrop-filter: map.get(var.$backdrop, 'blur');
     }
 
     [data-list-name=""]

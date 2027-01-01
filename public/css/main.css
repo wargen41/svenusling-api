@@ -644,7 +644,8 @@ textarea:focus {
 main > h1,
 main article > h1,
 main article > hgroup:first-of-type {
-  background-color: var(--color-surface-default);
+  background: transparent;
+  backdrop-filter: blur(12px);
 }
 
 .skip-link {

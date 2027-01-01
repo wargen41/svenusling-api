@@ -13,6 +13,11 @@ $breakpoints: (
     "mobile": map.get(cfg.$breakpoints, 'mobile'),
 );
 
+$backdrop: (
+    "default": map.get(cfg.$backdrop, 'blur'),
+    "blur": map.get(cfg.$backdrop, 'blur'),
+);
+
 $padding: (
     "base": $BP,
     "relative": $BPr,
