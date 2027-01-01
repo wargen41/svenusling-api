@@ -1060,8 +1060,8 @@ main article > hgroup:first-of-type {
   z-index: 41;
   top: 0;
   padding: 0.5rem 4rem 0;
-  margin-left: -1rem;
-  margin-right: -1rem;
+  margin-left: -1.2rem;
+  margin-right: -1.2rem;
   margin-bottom: 1em;
 }
 main button.add,
