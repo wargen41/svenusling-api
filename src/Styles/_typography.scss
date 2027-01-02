@@ -48,7 +48,7 @@ $LH: 1.5; // Base line height
 
 $size: (
     "base": $Sz,
-    "h1": 200%,
+    "h1": 170%,
     "footer": (2.25 * $Sz),
 );
 
@@ -94,8 +94,8 @@ h1
 {
     font-size: map.get($size, 'h1');
 
-    @media (width <= $mobile){
-        font-size: map.get($size, 'h1') * 0.85;
+    @media (width > $mobile){
+        font-size: map.get($size, 'h1') * 1.18;
     }
 }
 

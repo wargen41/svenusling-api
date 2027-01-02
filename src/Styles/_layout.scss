@@ -2,6 +2,8 @@
 @use "sass:math";
 @use 'vars' as var;
 
+$mobile: map.get(var.$breakpoints, 'mobile');
+
 $block-padding: map.get(var.$padding, 'block-default');
 $block-margin: map.get(var.$margin, 'block-default');
 $inline-padding: map.get(var.$padding, 'inline-default');
@@ -139,6 +141,10 @@ main
         margin-left: $MMn;
         margin-right: $MMn;
         margin-bottom: (1 * $BMr);
+
+        @media (width > $mobile){
+            height: ((2 * $WPT) + map.get(var.$sticky, 'icon-size')) * 1.18;
+        }
     }
 
     button.add,

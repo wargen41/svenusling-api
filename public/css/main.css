@@ -701,11 +701,11 @@ hgroup * {
 }
 
 h1 {
-  font-size: 200%;
+  font-size: 170%;
 }
-@media (width <= 32rem) {
+@media (width > 32rem) {
   h1 {
-    font-size: 170%;
+    font-size: 200.6%;
   }
 }
 
@@ -1076,6 +1076,13 @@ main article > hgroup:first-of-type {
   margin-left: -1.2rem;
   margin-right: -1.2rem;
   margin-bottom: 1em;
+}
+@media (width > 32rem) {
+  main > h1,
+  main article > h1,
+  main article > hgroup:first-of-type {
+    height: 3.894rem;
+  }
 }
 main button.add,
 main .counter {
