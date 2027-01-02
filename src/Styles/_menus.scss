@@ -35,6 +35,11 @@ $inline-margin: map.get(var.$popover, "content-inline-margin");
                   content: " >";
                 }
 
+                > button:not([popovertarget])
+                {
+                  text-decoration: line-through;
+                }
+
                 > ul
                 {
                     padding: 0 0 0 $inline-margin;

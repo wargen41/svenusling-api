@@ -1568,6 +1568,9 @@ nav[popover] > .content > form > * + * {
 .menu[popover] .content ul > li > button[popovertarget]::after {
   content: " >";
 }
+.menu[popover] .content ul > li > button:not([popovertarget]) {
+  text-decoration: line-through;
+}
 .menu[popover] .content ul > li > ul {
   padding: 0 0 0 0.55rem;
 }
