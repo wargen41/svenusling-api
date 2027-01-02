@@ -647,6 +647,13 @@ main article > hgroup:first-of-type {
   background: transparent;
   backdrop-filter: blur(12px);
 }
+@media (width > 32rem) {
+  main > h1,
+  main article > h1,
+  main article > hgroup:first-of-type {
+    background-color: var(--color-surface-default);
+  }
+}
 
 .skip-link {
   background-color: var(--color-tertiary-container-default);

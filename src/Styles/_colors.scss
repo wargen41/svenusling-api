@@ -6,6 +6,8 @@
 
 @use 'vars' as var;
 
+$mobile: map.get(var.$breakpoints, 'mobile');
+
 // Definiera namn och värden för grundfärger att generera palett från
 // (detta blir ton 50 i paletten, men behöver inte nödvändigtvis ha ljushet 50)
 $base-colors: (
@@ -414,9 +416,12 @@ main
     article > h1,
     article > hgroup:first-of-type
     {
-        // background-color: var(--color-surface-default);
         background: transparent;
         backdrop-filter: map.get(var.$backdrop, 'blur');
+
+        @media (width > $mobile){
+            background-color: var(--color-surface-default);
+        }
     }
 }
 
