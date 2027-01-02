@@ -320,10 +320,10 @@ if (adminPage) {
         }
         if (remaining <= 0) {
           warningText.textContent =
-            "Sessionen har upphört. Dina lokala utkast finns kvar.";
+            "Sessionen har upphört. Lokala utkast på den här enheten kan återställas efter att du loggat in igen.";
         } else {
           const minutes = Math.max(1, Math.ceil(remaining / 60000));
-          warningText.textContent = `Din session upphör om cirka ${minutes} min. Spara arbetet eller logga in igen.`;
+          warningText.textContent = `Din session upphör om cirka ${minutes} min. Spara ändringar eller logga in igen.`;
         }
       };
       updateSessionWarning();
