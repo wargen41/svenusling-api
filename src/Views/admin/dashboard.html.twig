@@ -42,26 +42,28 @@
                                 <input type="number" min="1888" max="2099" size="4" name="year" id="add-movie-year">
                             </label>
                         </div>
-                        <div class="form-row">
-                            <label for="rating" class="rating-selector">Betyg
-                                <input type="number" min="0" max="100" step="20" size="3" name="rating" id="rating">
-                                <div class="range-labels">
-                                    <input type="range" id="rating-slider" list="main-ratings">
-                                    <datalist id="main-ratings">
-                                        <option value="0" label="-"></option>
-                                        <option value="20" label="+"></option>
-                                        <option value="40" label="++"></option>
-                                        <option value="60" label="+++"></option>
-                                        <option value="80" label="++++"></option>
-                                        <option value="100" label="+++++"></option>
-                                    </datalist>
-                                </div>
-                            </label>
-                        </div>
-                        <div class="form-row">
-                            <p class="button rating full-width" id="rating-preview">
-                                Ej betygsatt
-                            </p>
+                        <div class="rating-field">
+                            <div class="form-row">
+                                <label for="rating" class="rating-selector">Betyg
+                                    <input type="number" min="0" max="100" step="20" size="3" name="rating" id="rating">
+                                    <div class="range-labels">
+                                        <input type="range" id="rating-slider" list="main-ratings">
+                                        <datalist id="main-ratings">
+                                            <option value="0" label="-"></option>
+                                            <option value="20" label="+"></option>
+                                            <option value="40" label="++"></option>
+                                            <option value="60" label="+++"></option>
+                                            <option value="80" label="++++"></option>
+                                            <option value="100" label="+++++"></option>
+                                        </datalist>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-row">
+                                <p class="button rating full-width rating-preview">
+                                    Ej betygsatt
+                                </p>
+                            </div>
                         </div>
                         <ul class="actions">
                             <li><button type="submit">Mata in</button></li>

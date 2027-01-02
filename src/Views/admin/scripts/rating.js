@@ -1,11 +1,13 @@
 "use strict";
 
-const ratingSelectors = document.querySelectorAll(".rating-selector");
-const ratingPreview = document.querySelector("#rating-preview");
-const originalRatingPreviewText = ratingPreview?.textContent;
+const ratingFields = document.querySelectorAll(".rating-field");
 const ratingSymbols = ["-", "+", "++", "+++", "++++", "+++++"];
 
-ratingSelectors.forEach((selector) => {
+ratingFields.forEach((field) => {
+  const selector = field.querySelector(".rating-selector");
+  const ratingPreview = field.querySelector(".rating-preview");
+  const originalRatingPreviewText = ratingPreview.textContent;
+
   selector.addEventListener("input", function (event) {
     // Get the number input and range input
     const numInput = selector.querySelector("input[type=number]");
@@ -18,14 +20,12 @@ ratingSelectors.forEach((selector) => {
       numInput.value = rangeInput.value;
     }
 
-    if (ratingPreview) {
-      if (numInput.value === "") {
-        ratingPreview.textContent = originalRatingPreviewText;
-      } else {
-        const rating = Number(numInput.value);
-        const step = rating === 0 ? 0 : Math.ceil(rating / 20);
-        ratingPreview.textContent = `${rating} / ${ratingSymbols[step] ?? "???"}`;
-      }
+    if (numInput.value === "") {
+      ratingPreview.textContent = originalRatingPreviewText;
+    } else {
+      const rating = Number(numInput.value);
+      const step = rating === 0 ? 0 : Math.ceil(rating / 20);
+      ratingPreview.textContent = `${rating} / ${ratingSymbols[step] ?? "???"}`;
     }
   });
 });
